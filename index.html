@@ -1,1342 +1,548 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpotDeal — Worldwide Local Meetup Marketplace</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f3f6f8;
-      color: #0f172a;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotDeal | Global Meetup Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #FF5722;
+            --accent: #FF9800;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary), #E64A19);
+            color: #FFFFFF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .location-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .nav-search {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .nav-search input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            outline: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .nav-search input:focus {
+            background: var(--surface);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.15);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: #E64A19;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+            color: #FFFFFF;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 100px;
+            background: radial-gradient(ellipse, rgba(255, 87, 34, 0.3) 0%, transparent 70%);
+            filter: blur(20px);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10B981;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #94A3B8;
+            margin-bottom: 2rem;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            max-width: 1300px;
+            margin: -2rem auto 2rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .category-card {
+            background: var(--surface);
+            padding: 1.5rem 1rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Listings Section */
+        .workspace {
+            max-width: 1300px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-media {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.05);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(15, 23, 42, 0.8);
+            color: #FFFFFF;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .nav-search {
+                order: 3;
+                width: 100%;
+                max-width: none;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .listings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen pb-24">
-  <div id="app"></div>
+<body>
 
-  <script>
-    const PRIORITY_LOCATIONS = [
-      { id: "india", country: "India", city: "New Delhi", currency: "INR", symbol: "₹", rate: 84.0, flag: "🇮🇳" },
-      { id: "usa", country: "USA", city: "New York", currency: "USD", symbol: "$", rate: 1.0, flag: "🇺🇸" },
-      { id: "russia", country: "Russia", city: "Moscow", currency: "RUB", symbol: "₽", rate: 92.5, flag: "🇷🇺" },
-      { id: "china", country: "China", city: "Shanghai", currency: "CNY", symbol: "¥", rate: 7.24, flag: "🇨🇳" },
-      { id: "uk", country: "UK", city: "London", currency: "GBP", symbol: "£", rate: 0.79, flag: "🇬🇧" },
-      { id: "singapore", country: "Singapore", city: "Singapore", currency: "SGD", symbol: "S$", rate: 1.34, flag: "🇸🇬" },
-      { id: "nepal", country: "Nepal", city: "Kathmandu", currency: "NPR", symbol: "₨", rate: 134.4, flag: "🇳🇵" },
-      { id: "bhutan", country: "Bhutan", city: "Thimphu", currency: "BTN", symbol: "Nu.", rate: 84.0, flag: "🇧🇹" },
-      { id: "uae", country: "UAE", city: "Abu Dhabi", currency: "AED", symbol: "AED ", rate: 3.67, flag: "🇦🇪" },
-      { id: "dubai", country: "Dubai", city: "Dubai Marina", currency: "AED", symbol: "AED ", rate: 3.67, flag: "🇦🇪" },
-      { id: "canada", country: "Canada", city: "Toronto", currency: "CAD", symbol: "C$", rate: 1.38, flag: "🇨🇦" }
-    ];
+<header class="header">
+    <div class="header-container">
+        <a href="#" class="brand">
+            <span class="brand-icon">S</span>
+            SpotDeal
+        </a>
 
-    const FEATURED_LANGUAGES = [
-      { code: "hi", name: "Hindi", native: "हिन्दी", rtl: false },
-      { code: "en-US", name: "US English", native: "English (US)", rtl: false }
-    ];
-
-    const OTHER_MAJOR_LANGUAGES = [
-      { code: "ru", name: "Russian", native: "Русский", rtl: false },
-      { code: "zh", name: "Chinese (Mandarin)", native: "中文", rtl: false },
-      { code: "ar", name: "Arabic", native: "العربية", rtl: true },
-      { code: "es", name: "Spanish", native: "Español", rtl: false },
-      { code: "fr", name: "French", native: "Français", rtl: false },
-      { code: "de", name: "German", native: "Deutsch", rtl: false },
-      { code: "ja", name: "Japanese", native: "日本語", rtl: false },
-      { code: "ko", name: "Korean", native: "한국어", rtl: false },
-      { code: "pt", name: "Portuguese", native: "Português", rtl: false },
-      { code: "bn", name: "Bengali", native: "বাংলা", rtl: false },
-      { code: "ta", name: "Tamil", native: "தமிழ்", rtl: false },
-      { code: "te", name: "Telugu", native: "తెలుగు", rtl: false },
-      { code: "mr", name: "Marathi", native: "मराठी", rtl: false },
-      { code: "gu", name: "Gujarati", native: "ગુજરાતી", rtl: false },
-      { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", rtl: false },
-      { code: "ur", name: "Urdu", native: "اردو", rtl: true },
-      { code: "ne", name: "Nepali", native: "नेपाली", rtl: false },
-      { code: "dz", name: "Dzongkha", native: "རྫོང་ཁ", rtl: false },
-      { code: "ms", name: "Malay", native: "Bahasa Melayu", rtl: false },
-      { code: "tr", name: "Turkish", native: "Türkçe", rtl: false },
-      { code: "it", name: "Italian", native: "Italiano", rtl: false },
-      { code: "th", name: "Thai", native: "ไทย", rtl: false },
-      { code: "vi", name: "Vietnamese", native: "Tiếng Việt", rtl: false },
-      { code: "sw", name: "Swahili", native: "Kiswahili", rtl: false },
-      { code: "fa", name: "Persian", native: "فارسی", rtl: true }
-    ];
-
-    const EXTRA_WORLD_LANGUAGES = [
-      "Afrikaans", "Albanian", "Amharic", "Armenian", "Azerbaijani", "Basque", "Belarusian",
-      "Bosnian", "Bulgarian", "Burmese", "Catalan", "Cebuano", "Croatian", "Czech", "Danish",
-      "Dutch", "Estonian", "Filipino", "Finnish", "Galician", "Georgian", "Greek", "Hausa",
-      "Hebrew", "Hmong", "Hungarian", "Icelandic", "Igbo", "Indonesian", "Irish", "Javanese",
-      "Kannada", "Kazakh", "Khmer", "Kinyarwanda", "Kurdish", "Kyrgyz", "Lao", "Latvian",
-      "Lithuanian", "Luxembourgish", "Macedonian", "Malagasy", "Malayalam", "Maltese", "Maori",
-      "Mongolian", "Norwegian", "Odia", "Pashto", "Polish", "Quechua", "Romanian", "Samoan",
-      "Scots Gaelic", "Serbian", "Shona", "Sindhi", "Sinhala", "Slovak", "Slovenian", "Somali",
-      "Sundanese", "Swedish", "Tajik", "Tatar", "Tibetan", "Tigrinya", "Turkmen", "Ukrainian",
-      "Uzbek", "Welsh", "Xhosa", "Yiddish", "Yoruba", "Zulu"
-    ].filter(n => n.toLowerCase() !== "bhojpuri");
-
-    const ALL_LANGUAGES = [
-      ...FEATURED_LANGUAGES,
-      ...OTHER_MAJOR_LANGUAGES,
-      ...EXTRA_WORLD_LANGUAGES.map((name, idx) => ({
-        code: "lang-" + idx,
-        name,
-        native: name,
-        rtl: false
-      }))
-    ];
-
-    const CATEGORIES = [
-      { id: "all", label: "All", icon: "✨" },
-      { id: "mobiles", label: "Mobiles", icon: "📱" },
-      { id: "cars", label: "Cars", icon: "🚗" },
-      { id: "bikes", label: "Bikes", icon: "🏍️" },
-      { id: "electronics", label: "Electronics", icon: "💻" },
-      { id: "furniture", label: "Furniture", icon: "🛋️" },
-      { id: "properties", label: "Properties", icon: "🏢" },
-      { id: "fashion", label: "Fashion", icon: "👕" },
-      { id: "books", label: "Books & Sports", icon: "🎸" },
-      { id: "services", label: "Services", icon: "🛠️" }
-    ];
-
-    const INITIAL_ADS = [
-      {
-        id: 1,
-        title: "iPhone 15 Pro 256GB Natural Titanium",
-        basePriceUSD: 780,
-        category: "mobiles",
-        condition: "Like New",
-        distanceKm: 3,
-        featured: true,
-        locationId: "india",
-        cityLabel: "Connaught Place, New Delhi, India",
-        sellerName: "Aarav Sharma",
-        sellerPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "Block B, Connaught Place, New Delhi, India",
-        verified: true,
-        dealsCompleted: 28,
-        image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
-        description: "Battery health 96%, box and bill available. Face-to-face inspection at any metro station or mall in New Delhi.",
-        status: "approved"
-      },
-      {
-        id: 2,
-        title: "MacBook Air M2 16GB / 512GB Midnight",
-        basePriceUSD: 860,
-        category: "electronics",
-        condition: "Like New",
-        distanceKm: 6,
-        featured: false,
-        locationId: "usa",
-        cityLabel: "Midtown, New York, USA",
-        sellerName: "Daniel Brooks",
-        sellerPhoto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "42nd St & 5th Ave, New York, NY, USA",
-        verified: true,
-        dealsCompleted: 19,
-        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
-        description: "Clean screen, original MagSafe charger included. Meet at a busy coffee shop nearby, test thoroughly, and pay in person.",
-        status: "approved"
-      },
-      {
-        id: 3,
-        title: "Sony A7 III Mirrorless Camera + 28-70mm",
-        basePriceUSD: 1290,
-        category: "electronics",
-        condition: "Good",
-        distanceKm: 8,
-        featured: true,
-        locationId: "dubai",
-        cityLabel: "Dubai Marina, UAE",
-        sellerName: "Tariq Al Mansoori",
-        sellerPhoto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "Marina Walk Tower 4, Dubai, UAE",
-        verified: true,
-        dealsCompleted: 41,
-        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
-        description: "Low shutter count, dual batteries, original strap. Inspect lens and sensor at Dubai Marina Mall before paying.",
-        status: "approved"
-      },
-      {
-        id: 4,
-        title: "Solid Oak 3-Seater Lounge Sofa",
-        basePriceUSD: 420,
-        category: "furniture",
-        condition: "Good",
-        distanceKm: 11,
-        featured: false,
-        locationId: "uk",
-        cityLabel: "Canary Wharf, London, UK",
-        sellerName: "Hannah Wright",
-        sellerPhoto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "Cabot Square, London E14, UK",
-        verified: true,
-        dealsCompleted: 14,
-        image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
-        description: "Well-kept fabric with sturdy wooden frame. Local pickup and hand-to-hand payment upon viewing.",
-        status: "approved"
-      },
-      {
-        id: 5,
-        title: "Royal Enfield Classic 350 Dual Channel",
-        basePriceUSD: 1950,
-        category: "bikes",
-        condition: "Like New",
-        distanceKm: 5,
-        featured: false,
-        locationId: "nepal",
-        cityLabel: "Lazimpat, Kathmandu, Nepal",
-        sellerName: "Bikash Thapa",
-        sellerPhoto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "Lazimpat Marg, Kathmandu, Nepal",
-        verified: true,
-        dealsCompleted: 11,
-        image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
-        description: "Single owner, valid documents, smooth engine. Test ride and inspect papers in person before settling payment.",
-        status: "approved"
-      },
-      {
-        id: 6,
-        title: "Fujifilm X100V Compact Street Camera",
-        basePriceUSD: 1350,
-        category: "electronics",
-        condition: "New",
-        distanceKm: 4,
-        featured: true,
-        locationId: "singapore",
-        cityLabel: "Orchard Road, Singapore",
-        sellerName: "Wei Ming Tan",
-        sellerPhoto: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80",
-        sellerAddress: "Orchard Link, Singapore 237978",
-        verified: true,
-        dealsCompleted: 33,
-        image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
-        description: "Sealed box / inspected at meetup. Meet at Orchard public plaza for safe face-to-face handover.",
-        status: "approved"
-      }
-    ];
-
-    const state = {
-      view: "home",
-      location: PRIORITY_LOCATIONS[0],
-      language: FEATURED_LANGUAGES[1],
-      langSearch: "",
-      locationSearch: "",
-      category: "all",
-      searchQuery: "",
-      sortBy: "newest",
-      conditionFilter: "all",
-      maxDistanceKm: 50,
-      maxPriceLocal: null,
-      wishlist: [1],
-      ads: INITIAL_ADS,
-      user: null,
-      authModal: {
-        open: false,
-        step: "form",
-        name: "",
-        email: "",
-        address: "",
-        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-        generatedOtp: "",
-        enteredOtp: "",
-        error: ""
-      },
-      drawerOpen: false,
-      locationModalOpen: false,
-      languageModalOpen: false,
-      filterModalOpen: false,
-      postAdModalOpen: false,
-      profileModalOpen: false,
-      infoModal: { open: false, type: null },
-      activeAdModalId: null,
-      chatMessages: {
-        1: [
-          { sender: "seller", text: "Hi! The iPhone 15 Pro is available for a face-to-face check in New Delhi.", time: "10:15 AM" }
-        ]
-      },
-      chatInput: "",
-      meetupPlace: "Central Metro Gate 2 (Public Spot)",
-      supportOpen: false,
-      supportMessages: [
-        { from: "bot", text: "24/7 SpotDeal Support is online. Always meet in public places, inspect the item first, and pay directly." }
-      ],
-      supportInput: "",
-      newAd: {
-        title: "",
-        priceLocal: "",
-        category: "mobiles",
-        condition: "Like New",
-        distanceKm: 5,
-        cityLabel: "",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
-        description: ""
-      },
-      toast: ""
-    };
-
-    function showToast(msg) {
-      state.toast = msg;
-      render();
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        state.toast = "";
-        render();
-      }, 2800);
-    }
-
-    function formatPriceFromUSD(usdAmount, loc = state.location) {
-      const converted = Math.round(usdAmount * loc.rate);
-      return loc.symbol + converted.toLocaleString();
-    }
-
-    function getPriceFilterPresets(loc = state.location) {
-      const tiersUSD = [150, 700, 2500];
-      return tiersUSD.map((usd) => {
-        const val = Math.round(usd * loc.rate);
-        return {
-          value: val,
-          label: `Under ${loc.symbol}${val.toLocaleString()}`
-        };
-      });
-    }
-
-    function getFilteredAds() {
-      return state.ads
-        .filter((ad) => ad.status === "approved")
-        .filter((ad) => {
-          if (state.view === "wishlist" && !state.wishlist.includes(ad.id)) return false;
-          if (state.category !== "all" && ad.category !== state.category) return false;
-          if (state.conditionFilter !== "all" && ad.condition !== state.conditionFilter) return false;
-          if (ad.distanceKm > state.maxDistanceKm) return false;
-          if (state.maxPriceLocal) {
-            const localPrice = Math.round(ad.basePriceUSD * state.location.rate);
-            if (localPrice > state.maxPriceLocal) return false;
-          }
-          if (state.searchQuery.trim()) {
-            const q = state.searchQuery.toLowerCase();
-            const hay = `${ad.title} ${ad.cityLabel} ${ad.sellerName} ${ad.category}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => {
-          if (state.sortBy === "price-asc") return a.basePriceUSD - b.basePriceUSD;
-          if (state.sortBy === "price-desc") return b.basePriceUSD - a.basePriceUSD;
-          return b.id - a.id;
-        });
-    }
-
-    function toggleWishlist(id, ev) {
-      if (ev) ev.stopPropagation();
-      if (state.wishlist.includes(id)) {
-        state.wishlist = state.wishlist.filter((x) => x !== id);
-        showToast("Removed from Wishlist");
-      } else {
-        state.wishlist.push(id);
-        showToast("Saved to Wishlist");
-      }
-      render();
-    }
-
-    function autoDetectLocation() {
-      if (!navigator.geolocation) {
-        showToast("GPS unavailable — select any country manually");
-        return;
-      }
-      showToast("Detecting your location...");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          let matched = PRIORITY_LOCATIONS[0];
-          if (latitude > 24 && latitude < 50 && longitude > -130 && longitude < -60) matched = PRIORITY_LOCATIONS[1];
-          else if (latitude > 50 && longitude > 25 && longitude < 140) matched = PRIORITY_LOCATIONS[2];
-          else if (latitude > 20 && latitude < 45 && longitude > 100 && longitude < 125) matched = PRIORITY_LOCATIONS[3];
-          else if (latitude > 49 && latitude < 60 && longitude > -8 && longitude < 2) matched = PRIORITY_LOCATIONS[4];
-          else if (latitude > 1 && latitude < 2 && longitude > 103 && longitude < 104) matched = PRIORITY_LOCATIONS[5];
-          else if (latitude > 26 && latitude < 31 && longitude > 80 && longitude < 89) matched = PRIORITY_LOCATIONS[6];
-          else if (latitude > 26 && latitude < 29 && longitude > 88 && longitude < 92) matched = PRIORITY_LOCATIONS[7];
-          else if (latitude > 22 && latitude < 26 && longitude > 51 && longitude < 56) matched = PRIORITY_LOCATIONS[9];
-          else if (latitude > 42 && latitude < 70 && longitude > -140 && longitude < -52) matched = PRIORITY_LOCATIONS[10];
-
-          state.location = matched;
-          state.maxPriceLocal = null;
-          showToast(`Location & Currency set: ${matched.city}, ${matched.country} (${matched.currency})`);
-          render();
-        },
-        () => {
-          showToast("Location permission denied — pick from country list");
-        }
-      );
-    }
-
-    function sendOtpToGmail(e) {
-      e.preventDefault();
-      const name = state.authModal.name.trim();
-      const email = state.authModal.email.trim();
-      const address = state.authModal.address.trim();
-
-      if (!name || !email.includes("@") || !address) {
-        state.authModal.error = "Please enter your full name, valid Gmail address, and local address.";
-        render();
-        return;
-      }
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      state.authModal.generatedOtp = code;
-      state.authModal.enteredOtp = "";
-      state.authModal.error = "";
-      state.authModal.step = "otp";
-      showToast(`6-digit OTP sent to ${email}`);
-      render();
-    }
-
-    function verifyGmailOtp(e) {
-      e.preventDefault();
-      if (state.authModal.enteredOtp.trim() !== state.authModal.generatedOtp) {
-        state.authModal.error = "Invalid OTP code. Please check the 6-digit code sent to your Gmail.";
-        render();
-        return;
-      }
-
-      state.user = {
-        name: state.authModal.name.trim(),
-        email: state.authModal.email.trim(),
-        address: state.authModal.address.trim(),
-        photo: state.authModal.photo,
-        verified: true,
-        dealsCompleted: 1
-      };
-      state.authModal.open = false;
-      state.authModal.step = "form";
-      state.authModal.error = "";
-      showToast(`Verified & signed in as ${state.user.name}`);
-      render();
-    }
-
-    function logoutUser() {
-      state.user = null;
-      state.drawerOpen = false;
-      showToast("Logged out of SpotDeal");
-      render();
-    }
-
-    function handlePhotoUpload(inputEl, target) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (target === "auth") state.authModal.photo = reader.result;
-        if (target === "profile" && state.user) state.user.photo = reader.result;
-        if (target === "ad") state.newAd.image = reader.result;
-        showToast("Photo selected");
-        render();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function submitNewAd(e) {
-      e.preventDefault();
-      const title = state.newAd.title.trim();
-      const rawPrice = parseFloat(state.newAd.priceLocal);
-      if (!title || isNaN(rawPrice) || rawPrice <= 0) {
-        showToast("Please enter a valid title and price");
-        return;
-      }
-
-      const sellerProfile = state.user || {
-        name: "Guest Meetup Seller",
-        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-        address: `${state.location.city}, ${state.location.country}`,
-        verified: false,
-        dealsCompleted: 3
-      };
-
-      const newItem = {
-        id: Date.now(),
-        title,
-        basePriceUSD: rawPrice / state.location.rate,
-        category: state.newAd.category,
-        condition: state.newAd.condition,
-        distanceKm: Number(state.newAd.distanceKm) || 5,
-        featured: false,
-        locationId: state.location.id,
-        cityLabel: state.newAd.cityLabel.trim() || `${state.location.city}, ${state.location.country}`,
-        sellerName: sellerProfile.name,
-        sellerPhoto: sellerProfile.photo,
-        sellerAddress: sellerProfile.address,
-        verified: sellerProfile.verified,
-        dealsCompleted: sellerProfile.dealsCompleted,
-        image: state.newAd.image,
-        description: state.newAd.description.trim() || "Available for face-to-face inspection and hand-to-hand payment in a public spot.",
-        status: "approved"
-      };
-
-      state.ads.unshift(newItem);
-      state.newAd.title = "";
-      state.newAd.priceLocal = "";
-      state.newAd.description = "";
-      state.postAdModalOpen = false;
-      state.view = "home";
-      showToast("Your local meetup ad is live!");
-      render();
-    }
-
-    function renderHeader() {
-      return `
-        <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
-          <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <button onclick="state.drawerOpen = true; render();" aria-label="Menu"
-                class="p-2 rounded-lg hover:bg-slate-100 text-slate-800 transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-              </button>
-
-              <button onclick="state.view = 'home'; render();" class="flex items-center gap-2 text-left">
-                <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center font-black text-lg shadow-sm">
-                  S
-                </div>
-                <div>
-                  <div class="font-extrabold text-lg leading-none tracking-tight text-slate-900">SpotDeal</div>
-                  <div class="text-[11px] text-slate-500 leading-tight mt-0.5">Meet • Inspect • Pay</div>
-                </div>
-              </button>
-            </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2">
-              <button onclick="state.locationModalOpen = true; render();"
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-semibold text-slate-800 transition">
-                <span>${state.location.flag}</span>
-                <span class="max-w-[90px] sm:max-w-[140px] truncate">${state.location.country}</span>
-                <span class="text-blue-700 font-bold">(${state.location.currency})</span>
-              </button>
-
-              <button onclick="state.languageModalOpen = true; render();"
-                class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
-                <span>🌐</span>
-                <span>${state.language.name}</span>
-              </button>
-
-              <button onclick="state.view = state.view === 'wishlist' ? 'home' : 'wishlist'; render();"
-                class="relative p-2 rounded-lg hover:bg-slate-100 text-slate-700 transition" title="Wishlist">
-                <span class="text-lg">${state.view === "wishlist" ? "❤️" : "🤍"}</span>
-                ${state.wishlist.length ? `<span class="absolute -top-0.5 -right-0.5 bg-blue-700 text-white text-[10px] font-bold px-1.5 rounded-full">${state.wishlist.length}</span>` : ""}
-              </button>
-
-              ${
-                state.user
-                  ? `<button onclick="state.profileModalOpen = true; render();" class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-                      <img src="${state.user.photo}" alt="${state.user.name}" class="w-7 h-7 rounded-full object-cover" />
-                      <span class="text-xs font-semibold max-w-[80px] truncate">${state.user.name.split(" ")[0]}</span>
-                    </button>`
-                  : `<button onclick="state.authModal.open = true; state.authModal.step = 'form'; state.authModal.error = ''; render();"
-                      class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition">
-                      Login
-                    </button>`
-              }
-            </div>
-          </div>
-
-          <div class="max-w-6xl mx-auto px-3 sm:px-5 pb-3 flex items-center gap-2">
-            <div class="flex-1 flex items-center bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 focus-within:border-blue-600 focus-within:bg-white transition">
-              <span class="text-slate-400 mr-2">🔍</span>
-              <input
-                type="text"
-                value="${state.searchQuery.replace(/"/g, "&quot;")}"
-                oninput="state.searchQuery = this.value; render();"
-                placeholder="Search phones, cars, cameras, cities, sellers..."
-                class="w-full bg-transparent text-sm outline-none text-slate-800"
-              />
-              ${state.searchQuery ? `<button onclick="state.searchQuery = ''; render();" class="text-xs text-slate-400 hover:text-slate-700 ml-1">✕</button>` : ""}
-            </div>
-
-            <select onchange="state.sortBy = this.value; render();"
-              class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-700 outline-none">
-              <option value="newest" ${state.sortBy === "newest" ? "selected" : ""}>Sort: Newest</option>
-              <option value="price-asc" ${state.sortBy === "price-asc" ? "selected" : ""}>Price: Low → High</option>
-              <option value="price-desc" ${state.sortBy === "price-desc" ? "selected" : ""}>Price: High → Low</option>
-            </select>
-
-            <button onclick="state.filterModalOpen = true; render();"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 transition">
-              <span>⚙️</span>
-              <span class="hidden sm:inline">Filter</span>
-            </button>
-          </div>
-        </header>
-      `;
-    }
-
-    function renderCategories() {
-      return `
-        <div class="max-w-6xl mx-auto px-3 sm:px-5 pt-3">
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${CATEGORIES.map((c) => {
-              const active = state.category === c.id;
-              return `
-                <button onclick="state.view = 'home'; state.category = '${c.id}'; render();"
-                  class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
-                    active
-                      ? "bg-blue-700 text-white border-blue-700 shadow-xs"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
-                  }">
-                  <span>${c.icon}</span>
-                  <span>${c.label}</span>
-                </button>
-              `;
-            }).join("")}
-          </div>
+        <div class="location-selector">
+            📍 <span id="current-location">Global Network</span>
         </div>
-      `;
-    }
 
-    function renderHomeFeed() {
-      const ads = getFilteredAds();
-      return `
-        <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-4">
-          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-blue-700">SpotDeal Local Meetup Network</div>
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
-                ${state.view === "wishlist" ? "Saved Wishlist" : `Local Deals Near ${state.location.city}, ${state.location.country}`}
-              </h1>
-              <p class="text-xs text-slate-500 mt-0.5">
-                Chat first • Meet in a public place • Inspect item • Pay directly (${state.location.currency})
-              </p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="autoDetectLocation();"
-                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
-                📍 Auto-Track Location
-              </button>
-              <button onclick="state.postAdModalOpen = true; render();"
-                class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
-                + Post Ad
-              </button>
-            </div>
-          </div>
+        <div class="nav-search">
+            <input type="text" placeholder="Search devices, vehicles, gear in your city...">
+        </div>
 
-          ${
-            ads.length === 0
-              ? `<div class="bg-white border border-slate-200 rounded-2xl p-10 text-center">
-                  <div class="text-3xl mb-2">🔎</div>
-                  <div class="font-bold text-slate-800">No matching listings found</div>
-                  <p class="text-xs text-slate-500 mt-1">Try clearing filters, expanding distance, or switching country.</p>
-                  <button onclick="state.category = 'all'; state.searchQuery = ''; state.conditionFilter = 'all'; state.maxPriceLocal = null; state.maxDistanceKm = 50; render();"
-                    class="mt-4 px-4 py-2 rounded-xl bg-blue-700 text-white text-xs font-semibold">
-                    Reset Filters
-                  </button>
-                </div>`
-              : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  ${ads.map((ad) => {
-                    const isSaved = state.wishlist.includes(ad.id);
-                    return `
-                      <article onclick="state.activeAdModalId = ${ad.id}; render();"
-                        class="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-md hover:border-blue-300 transition cursor-pointer flex flex-col">
-                        <div class="relative h-48 bg-slate-100">
-                          <img src="${ad.image}" alt="${ad.title.replace(/"/g, "&quot;")}" class="w-full h-full object-cover" />
-                          <button onclick="toggleWishlist(${ad.id}, event);"
-                            class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/95 shadow flex items-center justify-center text-base hover:scale-105 transition">
-                            ${isSaved ? "❤️" : "🤍"}
-                          </button>
-                          <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
-                            ${ad.featured ? `<span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[11px] font-bold">FEATURED</span>` : ""}
-                            <span class="px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[11px] font-medium">${ad.condition} • ${ad.distanceKm} km</span>
-                          </div>
-                        </div>
+        <div class="header-actions">
+            <a href="#" class="btn btn-secondary">Login</a>
+            <a href="#" class="btn btn-primary">+ Post Ad</a>
+        </div>
+    </div>
+</header>
 
-                        <div class="p-3.5 flex-1 flex flex-col justify-between">
-                          <div>
-                            <div class="text-lg font-extrabold text-slate-900">${formatPriceFromUSD(ad.basePriceUSD)}</div>
-                            <h2 class="text-sm font-bold text-slate-800 line-clamp-1 mt-0.5">${ad.title}</h2>
-                            <p class="text-xs text-slate-500 line-clamp-2 mt-1">${ad.description}</p>
-                          </div>
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            Verified Face-to-Face Marketplace
+        </div>
+        <h1>Meet up. Inspect live. Pay safely.</h1>
+        <p>Connect with verified neighbors. Browse hand-inspected local listings with zero shipping hassle.</p>
+    </div>
+</section>
 
-                          <div class="mt-3 pt-3 border-t border-slate-100">
-                            <div class="flex items-center gap-2">
-                              <img src="${ad.sellerPhoto}" alt="${ad.sellerName}" class="w-8 h-8 rounded-full object-cover border border-slate-200" />
-                              <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1">
-                                  <span class="text-xs font-bold text-slate-800 truncate">${ad.sellerName}</span>
-                                  ${ad.verified ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 rounded">Verified</span>` : ""}
-                                </div>
-                                <div class="text-[11px] text-slate-500 truncate">${ad.sellerAddress}</div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    `;
-                  }).join("")}
-                </div>`
-          }
-        </main>
-      `;
-    }
+<section class="categories-section">
+    <div class="category-grid">
+        <div class="category-card">
+            <span class="category-icon">📱</span>
+            <span class="category-name">Smartphones</span>
+        </div>
+        <div class="category-card">
+            <span class="category-icon">💻</span>
+            <span class="category-name">Laptops</span>
+        </div>
+        <div class="category-card">
+            <span class="category-icon">📷</span>
+            <span class="category-name">Cameras</span>
+        </div>
+        <div class="category-card">
+            <span class="category-icon">🏍️</span>
+            <span class="category-name">Bikes</span>
+        </div>
+        <div class="category-card">
+            <span class="category-icon">🚗</span>
+            <span class="category-name">Cars</span>
+        </div>
+        <div class="category-card">
+            <span class="category-icon">🎸</span>
+            <span class="category-name">Music Gear</span>
+        </div>
+    </div>
+</section>
 
-    function renderWelcomeDashboard() {
-      return `
-        <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-5">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-blue-700">SpotDeal Operations Hub</div>
-              <h1 class="text-2xl font-extrabold text-slate-900 mt-1">Welcome to SpotDeal</h1>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Manage active local meetup listings, featured spotlights, and safety status.</p>
-            </div>
-            <button onclick="state.view = 'home'; render();"
-              class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">
-              ← Back to Marketplace
-            </button>
-          </div>
+<main class="workspace">
+    <div class="section-header">
+        <h2>Nearby Verified Deals</h2>
+    </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
-            <div class="bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs text-slate-500">Total Listings</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-1">${state.ads.length}</div>
+    <div class="listings-grid">
+        <!-- Listing 1 -->
+        <article class="card">
+            <div class="card-media">
+                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80" alt="iPhone 15 Pro">
+                <span class="card-tag">Verified Seller</span>
+                <button class="fav-btn" aria-label="Save">🤍</button>
             </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs text-slate-500">Active Currencies</div>
-              <div class="text-2xl font-extrabold text-blue-700 mt-1">11+</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs text-slate-500">Supported Languages</div>
-              <div class="text-2xl font-extrabold text-emerald-700 mt-1">7,000+</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-4">
-              <div class="text-xs text-slate-500">Meetup Safety Mode</div>
-              <div class="text-2xl font-extrabold text-slate-900 mt-1">Active</div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <div class="px-4 py-3 border-b border-slate-200 font-bold text-sm text-slate-800">Listings Control</div>
-            <div class="divide-y divide-slate-100">
-              ${state.ads.map((ad) => `
-                <div class="p-4 flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <img src="${ad.image}" class="w-12 h-12 rounded-xl object-cover bg-slate-100" />
-                    <div class="min-w-0">
-                      <div class="font-bold text-sm text-slate-900 truncate">${ad.title}</div>
-                      <div class="text-xs text-slate-500">${ad.sellerName} • ${ad.cityLabel} • ${formatPriceFromUSD(ad.basePriceUSD)}</div>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <button onclick="ad.featured = !ad.featured; render();"
-                      class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${ad.featured ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-white border-slate-200 text-slate-700"}">
-                      ${ad.featured ? "Featured ★" : "Feature"}
-                    </button>
-                    <button onclick="state.ads = state.ads.filter(x => x.id !== ${ad.id}); showToast('Listing removed'); render();"
-                      class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">
-                      Remove
-                    </button>
-                  </div>
+            <div class="card-body">
+                <div class="card-price">₹62,500</div>
+                <h3 class="card-title">Apple iPhone 15 Pro 128GB Natural Titanium</h3>
+                <div class="card-footer">
+                    <span class="card-location">📍 Connaught Place, Delhi</span>
+                    <span>2h ago</span>
                 </div>
-              `).join("")}
             </div>
-          </div>
-        </main>
-      `;
-    }
+        </article>
 
-    function renderDrawer() {
-      if (!state.drawerOpen) return "";
-      return `
-        <div class="fixed inset-0 z-50 flex">
-          <div onclick="state.drawerOpen = false; render();" class="fixed inset-0 bg-slate-950/50"></div>
-          <aside class="relative z-10 w-80 max-w-[85vw] bg-white h-full overflow-y-auto p-4 flex flex-col justify-between shadow-2xl">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <div class="flex items-center gap-2">
-                  <div class="w-8 h-8 rounded-lg bg-blue-700 text-white flex items-center justify-center font-extrabold">S</div>
-                  <div>
-                    <div class="font-extrabold text-sm text-slate-900">SpotDeal</div>
-                    <div class="text-[11px] text-slate-500">Face-to-Face Local Deals</div>
-                  </div>
+        <!-- Listing 2 -->
+        <article class="card">
+            <div class="card-media">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="MacBook Air M3">
+                <span class="card-tag">Verified Seller</span>
+                <button class="fav-btn" aria-label="Save">🤍</button>
+            </div>
+            <div class="card-body">
+                <div class="card-price">AED 3,400</div>
+                <h3 class="card-title">MacBook Air 15" M3 16GB/512GB Midnight</h3>
+                <div class="card-footer">
+                    <span class="card-location">📍 Dubai Marina, UAE</span>
+                    <span>5h ago</span>
                 </div>
-                <button onclick="state.drawerOpen = false; render();" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600">✕</button>
-              </div>
-
-              ${
-                state.user
-                  ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
-                      <img src="${state.user.photo}" class="w-11 h-11 rounded-full object-cover" />
-                      <div class="min-w-0 flex-1">
-                        <div class="font-bold text-xs text-slate-900 truncate">${state.user.name}</div>
-                        <div class="text-[11px] text-slate-500 truncate">${state.user.email}</div>
-                        <div class="text-[11px] text-slate-600 truncate">${state.user.address}</div>
-                      </div>
-                    </div>`
-                  : `<button onclick="state.drawerOpen = false; state.authModal.open = true; state.authModal.step = 'form'; state.authModal.error = ''; render();"
-                      class="mt-3 w-full py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold text-center transition">
-                      Login / Sign Up with Gmail OTP
-                    </button>`
-              }
-
-              <nav class="mt-4 space-y-1 text-sm">
-                <button onclick="state.view = 'home'; state.drawerOpen = false; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">🏠 Marketplace Home</button>
-                <button onclick="state.drawerOpen = false; state.postAdModalOpen = true; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">➕ Post an Ad</button>
-                <button onclick="state.view = 'wishlist'; state.drawerOpen = false; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">❤️ Saved Wishlist (${state.wishlist.length})</button>
-                ${
-                  state.user
-                    ? `<button onclick="state.drawerOpen = false; state.profileModalOpen = true; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">🪪 My Profile, Photo & Address</button>`
-                    : ""
-                }
-                <button onclick="state.drawerOpen = false; state.locationModalOpen = true; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">🌍 Country & Currency (${state.location.country})</button>
-                <button onclick="state.drawerOpen = false; state.languageModalOpen = true; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 font-medium">🌐 All Languages (${state.language.name})</button>
-                <button onclick="state.view = 'dashboard'; state.drawerOpen = false; render();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 text-blue-800 font-semibold">📊 Welcome to SpotDeal</button>
-
-                <div class="pt-2 mt-2 border-t border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3">Safety & App Info</div>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'safety' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">🛡️ Safety & Meetup Instructions</button>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'how' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">📘 How SpotDeal Works</button>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'about' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">ℹ️ About SpotDeal</button>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'settings' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">⚙️ Settings</button>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'terms' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">📄 Terms & Conditions</button>
-                <button onclick="state.drawerOpen = false; state.infoModal = { open: true, type: 'privacy' }; render();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-medium">🔒 Privacy Policy</button>
-              </nav>
             </div>
+        </article>
 
-            ${
-              state.user
-                ? `<button onclick="logoutUser();" class="mt-4 w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Logout</button>`
-                : ""
-            }
-          </aside>
-        </div>
-      `;
-    }
-
-    function renderLocationModal() {
-      if (!state.locationModalOpen) return "";
-      const q = state.locationSearch.trim().toLowerCase();
-      const filtered = PRIORITY_LOCATIONS.filter(
-        (loc) =>
-          !q ||
-          loc.country.toLowerCase().includes(q) ||
-          loc.city.toLowerCase().includes(q) ||
-          loc.currency.toLowerCase().includes(q)
-      );
-
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-              <h3 class="font-bold text-base text-slate-900">Select Country & Auto-Currency</h3>
-              <button onclick="state.locationModalOpen = false; render();" class="text-slate-500 hover:text-slate-800">✕</button>
+        <!-- Listing 3 -->
+        <article class="card">
+            <div class="card-media">
+                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80" alt="Royal Enfield">
+                <span class="card-tag">Verified Seller</span>
+                <button class="fav-btn" aria-label="Save">🤍</button>
             </div>
-
-            <div class="mt-3 flex items-center gap-2">
-              <input type="text" value="${state.locationSearch.replace(/"/g, "&quot;")}"
-                oninput="state.locationSearch = this.value; render();"
-                placeholder="Search Russia, India, China, UK, USA, Singapore, Nepal, Bhutan, UAE, Dubai, Canada..."
-                class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-blue-600" />
-              <button onclick="autoDetectLocation();" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold whitespace-nowrap">📍 Auto GPS</button>
-            </div>
-
-            <div class="mt-3 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
-              ${filtered.map((loc) => {
-                const active = state.location.id === loc.id;
-                return `
-                  <button onclick="state.location = PRIORITY_LOCATIONS.find(x => x.id === '${loc.id}'); state.maxPriceLocal = null; state.locationModalOpen = false; showToast('${loc.country} (${loc.currency}) selected'); render();"
-                    class="flex items-center justify-between p-3 rounded-xl border text-left transition ${
-                      active ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:bg-slate-50"
-                    }">
-                    <div>
-                      <div class="text-sm font-bold text-slate-900">${loc.flag} ${loc.country}</div>
-                      <div class="text-xs text-slate-500">${loc.city}</div>
-                    </div>
-                    <span class="text-xs font-extrabold text-blue-700">${loc.symbol} ${loc.currency}</span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderLanguageModal() {
-      if (!state.languageModalOpen) return "";
-      const q = state.langSearch.trim().toLowerCase();
-      const filtered = ALL_LANGUAGES.filter(
-        (l) => !q || l.name.toLowerCase().includes(q) || l.native.toLowerCase().includes(q)
-      );
-
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-              <div>
-                <h3 class="font-bold text-base text-slate-900">Worldwide Languages (7,000+ Directory)</h3>
-                <p class="text-[11px] text-slate-500">Hindi & US English pinned first • Full global language list</p>
-              </div>
-              <button onclick="state.languageModalOpen = false; render();" class="text-slate-500 hover:text-slate-800">✕</button>
-            </div>
-
-            <input type="text" value="${state.langSearch.replace(/"/g, "&quot;")}"
-              oninput="state.langSearch = this.value; render();"
-              placeholder="Search Hindi, US English, Russian, Chinese, Arabic, Spanish..."
-              class="mt-3 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-blue-600" />
-
-            <div class="mt-3 overflow-y-auto space-y-1.5 pr-1">
-              ${filtered.slice(0, 120).map((lang) => {
-                const active = state.language.code === lang.code;
-                return `
-                  <button onclick="state.language = { code: '${lang.code}', name: '${lang.name.replace(/'/g, "\'")}', native: '${lang.native.replace(/'/g, "\'")}', rtl: ${lang.rtl} }; document.documentElement.dir = ${lang.rtl ? "'rtl'" : "'ltr'"}; state.languageModalOpen = false; showToast('Language set to ${lang.name.replace(/'/g, "\'")}'); render();"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-left text-xs sm:text-sm ${
-                      active ? "border-blue-600 bg-blue-50 font-bold" : "border-slate-200 hover:bg-slate-50"
-                    }">
-                    <span>${lang.name}</span>
-                    <span class="text-slate-500">${lang.native}</span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderFilterModal() {
-      if (!state.filterModalOpen) return "";
-      const presets = getPriceFilterPresets(state.location);
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-              <h3 class="font-bold text-base text-slate-900">Filter Listings</h3>
-              <button onclick="state.filterModalOpen = false; render();" class="text-slate-500">✕</button>
-            </div>
-
-            <div>
-              <label class="text-xs font-bold text-slate-700 block mb-1.5">Condition</label>
-              <div class="flex flex-wrap gap-2">
-                ${["all", "New", "Like New", "Good"].map((cond) => `
-                  <button onclick="state.conditionFilter = '${cond}'; render();"
-                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${
-                      state.conditionFilter === cond ? "bg-blue-700 text-white border-blue-700" : "bg-white text-slate-700 border-slate-200"
-                    }">
-                    ${cond === "all" ? "All" : cond}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-
-            <div>
-              <label class="text-xs font-bold text-slate-700 block mb-1.5">Max Price (${state.location.currency})</label>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="state.maxPriceLocal = null; render();"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${state.maxPriceLocal === null ? "bg-blue-700 text-white border-blue-700" : "bg-white text-slate-700 border-slate-200"}">
-                  Any Price
-                </button>
-                ${presets.map((p) => `
-                  <button onclick="state.maxPriceLocal = ${p.value}; render();"
-                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${state.maxPriceLocal === p.value ? "bg-blue-700 text-white border-blue-700" : "bg-white text-slate-700 border-slate-200"}">
-                    ${p.label}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-
-            <div>
-              <label class="text-xs font-bold text-slate-700 block mb-1">Meetup Distance: Up to ${state.maxDistanceKm} km</label>
-              <input type="range" min="2" max="50" value="${state.maxDistanceKm}"
-                oninput="state.maxDistanceKm = Number(this.value); render();" class="w-full accent-blue-700" />
-            </div>
-
-            <div class="flex justify-end gap-2 pt-2">
-              <button onclick="state.conditionFilter = 'all'; state.maxPriceLocal = null; state.maxDistanceKm = 50; render();"
-                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Reset</button>
-              <button onclick="state.filterModalOpen = false; render();"
-                class="px-4 py-2 rounded-xl bg-blue-700 text-white text-xs font-semibold">Apply</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAuthModal() {
-      if (!state.authModal.open) return "";
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-              <div>
-                <h3 class="font-bold text-base text-slate-900">Safety-First Gmail OTP Verification</h3>
-                <p class="text-[11px] text-slate-500">Photo, name, address & 6-digit Gmail OTP required</p>
-              </div>
-              <button onclick="state.authModal.open = false; render();" class="text-slate-500">✕</button>
-            </div>
-
-            ${
-              state.authModal.error
-                ? `<div class="mt-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">${state.authModal.error}</div>`
-                : ""
-            }
-
-            ${
-              state.authModal.step === "form"
-                ? `<form onsubmit="sendOtpToGmail(event);" class="mt-3 space-y-3">
-                    <div class="flex items-center gap-3">
-                      <img src="${state.authModal.photo}" class="w-14 h-14 rounded-full object-cover border border-slate-200" />
-                      <div>
-                        <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer inline-block">
-                          Upload Profile Photo
-                          <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'auth');" class="hidden" />
-                        </label>
-                        <div class="text-[11px] text-slate-400 mt-1">Shown to buyers & sellers in meetups</div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label class="text-xs font-semibold text-slate-700 block mb-1">Full Name</label>
-                      <input type="text" required value="${state.authModal.name.replace(/"/g, "&quot;")}"
-                        oninput="state.authModal.name = this.value;" placeholder="e.g. Rohan Verma"
-                        class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                    </div>
-
-                    <div>
-                      <label class="text-xs font-semibold text-slate-700 block mb-1">Gmail Address</label>
-                      <input type="email" required value="${state.authModal.email.replace(/"/g, "&quot;")}"
-                        oninput="state.authModal.email = this.value;" placeholder="name@gmail.com"
-                        class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                    </div>
-
-                    <div>
-                      <label class="text-xs font-semibold text-slate-700 block mb-1">Street / Area Address</label>
-                      <input type="text" required value="${state.authModal.address.replace(/"/g, "&quot;")}"
-                        oninput="state.authModal.address = this.value;" placeholder="Area, Landmark, City, Country"
-                        class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold transition">
-                      Send OTP to Gmail
-                    </button>
-                  </form>`
-                : `<form onsubmit="verifyGmailOtp(event);" class="mt-3 space-y-3">
-                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
-                      OTP sent to <strong>${state.authModal.email}</strong>.
-                      <div class="mt-1 font-mono bg-white px-2 py-1 rounded border border-blue-200 inline-block">
-                        Demo Gmail OTP: <strong>${state.authModal.generatedOtp}</strong>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label class="text-xs font-semibold text-slate-700 block mb-1">Enter 6-Digit OTP</label>
-                      <input type="text" maxlength="6" required value="${state.authModal.enteredOtp}"
-                        oninput="state.authModal.enteredOtp = this.value;" placeholder="123456"
-                        class="w-full border border-slate-200 rounded-xl px-3 py-2 text-base tracking-widest font-bold text-center outline-none focus:border-blue-600" />
-                    </div>
-
-                    <div class="flex gap-2">
-                      <button type="button" onclick="state.authModal.step = 'form'; render();"
-                        class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">Back</button>
-                      <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold">
-                        Verify & Sign In
-                      </button>
-                    </div>
-                  </form>`
-            }
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProfileModal() {
-      if (!state.profileModalOpen || !state.user) return "";
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-              <h3 class="font-bold text-base text-slate-900">My Profile & Meetup Identity</h3>
-              <button onclick="state.profileModalOpen = false; render();" class="text-slate-500">✕</button>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <img src="${state.user.photo}" class="w-16 h-16 rounded-full object-cover border border-slate-200" />
-              <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">
-                Change Photo
-                <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'profile');" class="hidden" />
-              </label>
-            </div>
-
-            <div>
-              <label class="text-xs font-semibold text-slate-700 block mb-1">Full Name</label>
-              <input type="text" value="${state.user.name.replace(/"/g, "&quot;")}"
-                oninput="state.user.name = this.value;" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-            </div>
-
-            <div>
-              <label class="text-xs font-semibold text-slate-700 block mb-1">Address</label>
-              <input type="text" value="${state.user.address.replace(/"/g, "&quot;")}"
-                oninput="state.user.address = this.value;" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-            </div>
-
-            <div class="text-xs text-slate-500">Verified Gmail: <strong class="text-slate-700">${state.user.email}</strong></div>
-
-            <button onclick="state.profileModalOpen = false; showToast('Profile updated'); render();"
-              class="w-full py-2.5 rounded-xl bg-blue-700 text-white text-xs font-bold">Save Profile</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPostAdModal() {
-      if (!state.postAdModalOpen) return "";
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl max-h-[88vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-              <h3 class="font-bold text-base text-slate-900">Post Local Meetup Ad</h3>
-              <button onclick="state.postAdModalOpen = false; render();" class="text-slate-500">✕</button>
-            </div>
-
-            <form onsubmit="submitNewAd(event);" class="mt-3 space-y-3">
-              <div>
-                <label class="text-xs font-semibold text-slate-700 block mb-1">Product Photo</label>
-                <div class="flex items-center gap-3">
-                  <img src="${state.newAd.image}" class="w-16 h-16 rounded-xl object-cover border border-slate-200" />
-                  <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">
-                    Choose Photo
-                    <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'ad');" class="hidden" />
-                  </label>
+            <div class="card-body">
+                <div class="card-price">₹1,75,000</div>
+                <h3 class="card-title">Royal Enfield Continental GT 650 Twin</h3>
+                <div class="card-footer">
+                    <span class="card-location">📍 Indiranagar, Bengaluru</span>
+                    <span>1d ago</span>
                 </div>
-              </div>
-
-              <div>
-                <label class="text-xs font-semibold text-slate-700 block mb-1">Title</label>
-                <input type="text" required value="${state.newAd.title.replace(/"/g, "&quot;")}"
-                  oninput="state.newAd.title = this.value;" placeholder="What are you meeting to sell?"
-                  class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="text-xs font-semibold text-slate-700 block mb-1">Price (${state.location.currency})</label>
-                  <input type="number" required min="1" value="${state.newAd.priceLocal}"
-                    oninput="state.newAd.priceLocal = this.value;" placeholder="e.g. 250"
-                    class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-                </div>
-                <div>
-                  <label class="text-xs font-semibold text-slate-700 block mb-1">Category</label>
-                  <select onchange="state.newAd.category = this.value;" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">
-                    ${CATEGORIES.filter((c) => c.id !== "all").map((c) => `
-                      <option value="${c.id}" ${state.newAd.category === c.id ? "selected" : ""}>${c.label}</option>
-                    `).join("")}
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="text-xs font-semibold text-slate-700 block mb-1">Condition</label>
-                  <select onchange="state.newAd.condition = this.value;" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">
-                    ${["New", "Like New", "Good"].map((cond) => `
-                      <option value="${cond}" ${state.newAd.condition === cond ? "selected" : ""}>${cond}</option>
-                    `).join("")}
-                  </select>
-                </div>
-                <div>
-                  <label class="text-xs font-semibold text-slate-700 block mb-1">Meetup Area / City</label>
-                  <input type="text" value="${state.newAd.cityLabel.replace(/"/g, "&quot;")}"
-                    oninput="state.newAd.cityLabel = this.value;" placeholder="${state.location.city}, ${state.location.country}"
-                    class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
-                </div>
-              </div>
-
-              <div>
-                <label class="text-xs font-semibold text-slate-700 block mb-1">Details & Preferred Meetup Spot</label>
-                <textarea rows="3" value="${state.newAd.description.replace(/"/g, "&quot;")}"
-                  oninput="state.newAd.description = this.value;" placeholder="Item condition, accessories, and public spot for inspection..."
-                  class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"></textarea>
-              </div>
-
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold">
-                Publish Local Ad
-              </button>
-            </form>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAdDetailModal() {
-      if (!state.activeAdModalId) return "";
-      const ad = state.ads.find((x) => x.id === state.activeAdModalId);
-      if (!ad) return "";
-      const msgs = state.chatMessages[ad.id] || [];
-
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl max-h-[90vh] overflow-y-auto space-y-4">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-              <div class="text-xs font-bold text-blue-700 uppercase">Face-to-Face Meetup Listing</div>
-              <button onclick="state.activeAdModalId = null; render();" class="text-slate-500 hover:text-slate-800">✕</button>
             </div>
+        </article>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <img src="${ad.image}" class="w-full h-52 object-cover rounded-xl bg-slate-100" />
-                <div class="mt-3 text-2xl font-extrabold text-slate-900">${formatPriceFromUSD(ad.basePriceUSD)}</div>
-                <h3 class="font-bold text-base text-slate-800 mt-0.5">${ad.title}</h3>
-                <p class="text-xs text-slate-600 mt-1.5">${ad.description}</p>
-
-                <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
-                  <img src="${ad.sellerPhoto}" class="w-11 h-11 rounded-full object-cover" />
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-900">${ad.sellerName} ${ad.verified ? "• Verified" : ""}</div>
-                    <div class="text-[11px] text-slate-600">${ad.sellerAddress}</div>
-                    <div class="text-[11px] text-slate-400">${ad.dealsCompleted} completed meetups</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="border border-slate-200 rounded-xl p-3 flex flex-col justify-between bg-slate-50/50">
-                <div>
-                  <div class="text-xs font-bold text-slate-800 mb-2">Meetup Chat & Public Spot</div>
-                  <div class="mb-2">
-                    <label class="text-[11px] text-slate-500 block mb-1">Proposed Public Meetup Spot</label>
-                    <input type="text" value="${state.meetupPlace.replace(/"/g, "&quot;")}"
-                      oninput="state.meetupPlace = this.value;"
-                      class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
-                  </div>
-                  <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
-                    ${msgs.map((m) => `
-                      <div class="p-2 rounded-xl text-xs ${m.sender === "seller" ? "bg-white border border-slate-200 text-slate-800" : "bg-blue-700 text-white ml-6"}">
-                        <div>${m.text}</div>
-                        <div class="text-[10px] opacity-70 mt-0.5">${m.time}</div>
-                      </div>
-                    `).join("")}
-                  </div>
-                </div>
-
-                <form onsubmit="event.preventDefault(); if (!state.chatInput.trim()) return; state.chatMessages[${ad.id}] = [...(state.chatMessages[${ad.id}] || []), { sender: 'buyer', text: state.chatInput.trim() + ' (Meetup: ' + state.meetupPlace + ')', time: 'Just now' }]; state.chatInput = ''; render();"
-                  class="mt-3 flex gap-1.5">
-                  <input type="text" value="${state.chatInput.replace(/"/g, "&quot;")}"
-                    oninput="state.chatInput = this.value;" placeholder="Ask to meet & inspect..."
-                    class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none" />
-                  <button type="submit" class="px-3 py-2 rounded-xl bg-blue-700 text-white text-xs font-bold">Send</button>
-                </form>
-              </div>
+        <!-- Listing 4 -->
+        <article class="card">
+            <div class="card-media">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Sony Alpha">
+                <span class="card-tag">Verified Seller</span>
+                <button class="fav-btn" aria-label="Save">🤍</button>
             </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderInfoModal() {
-      if (!state.infoModal.open) return "";
-      const infoMap = {
-        safety: {
-          title: "Safety & Meetup Instructions",
-          body: "Always meet in well-lit, busy public places such as metro stations, shopping malls, or cafés. Inspect the item thoroughly before handing over cash or making direct payment, and bring a friend if needed."
-        },
-        how: {
-          title: "How SpotDeal Works",
-          body: "1. Browse local listings in your chosen country and currency. 2. Chat with the seller to agree on a public meetup spot. 3. Meet face-to-face, inspect the product, and pay directly."
-        },
-        about: {
-          title: "About SpotDeal",
-          body: "SpotDeal is a worldwide local meetup marketplace built for face-to-face buying and selling across countries and languages, focused on direct inspection and hand-to-hand settlement."
-        },
-        settings: {
-          title: "Settings",
-          body: `Current Country: ${state.location.country} (${state.location.currency}) • Current Language: ${state.language.name}. Use the top bar or drawer anytime to switch location, currency, or language.`
-        },
-        terms: {
-          title: "Terms & Conditions",
-          body: "Users are responsible for accurate listings, lawful items, safe public meetups, and direct hand-to-hand inspection and payment agreements."
-        },
-        privacy: {
-          title: "Privacy Policy",
-          body: "SpotDeal uses your selected location, currency, and language preferences to show relevant local listings and supports verified profile details for safer meetups."
-        }
-      };
-      const item = infoMap[state.infoModal.type] || infoMap.about;
-
-      return `
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50">
-          <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-              <h3 class="font-bold text-base text-slate-900">${item.title}</h3>
-              <button onclick="state.infoModal.open = false; render();" class="text-slate-500">✕</button>
+            <div class="card-body">
+                <div class="card-price">₹85,000</div>
+                <h3 class="card-title">Sony Alpha A7 IV Body + 28-70mm Lens</h3>
+                <div class="card-footer">
+                    <span class="card-location">📍 Bandra West, Mumbai</span>
+                    <span>1d ago</span>
+                </div>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.body}</p>
-            <button onclick="state.infoModal.open = false; render();"
-              class="w-full py-2 rounded-xl bg-blue-700 text-white text-xs font-bold">Close</button>
-          </div>
-        </div>
-      `;
-    }
+        </article>
+    </div>
+</main>
 
-    function renderSupportWidget() {
-      return `
-        <div class="fixed bottom-4 right-4 z-40">
-          ${
-            state.supportOpen
-              ? `<div class="mb-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-                  <div class="bg-blue-700 text-white px-4 py-3 flex items-center justify-between">
-                    <div class="text-xs font-bold">24/7 SpotDeal Support</div>
-                    <button onclick="state.supportOpen = false; render();" class="text-white/80 hover:text-white">✕</button>
-                  </div>
-                  <div class="p-3 space-y-2 max-h-56 overflow-y-auto text-xs">
-                    ${state.supportMessages.map((m) => `
-                      <div class="p-2.5 rounded-xl ${m.from === "bot" ? "bg-slate-100 text-slate-800" : "bg-blue-700 text-white ml-6"}">${m.text}</div>
-                    `).join("")}
-                  </div>
-                  <form onsubmit="event.preventDefault(); if (!state.supportInput.trim()) return; const q = state.supportInput.trim(); state.supportMessages.push({ from: 'user', text: q }); state.supportMessages.push({ from: 'bot', text: 'Thanks for reaching SpotDeal 24/7 Support. Always verify items in person at a safe public spot before paying.' }); state.supportInput = ''; render();"
-                    class="p-2 border-t border-slate-200 flex gap-1.5">
-                    <input type="text" value="${state.supportInput.replace(/"/g, "&quot;")}"
-                      oninput="state.supportInput = this.value;" placeholder="Ask 24/7 support..."
-                      class="flex-1 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs outline-none" />
-                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-bold">Send</button>
-                  </form>
-                </div>`
-              : ""
-          }
-
-          <button onclick="state.supportOpen = !state.supportOpen; render();"
-            class="px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
-            <span>💬</span>
-            <span>24/7 Support</span>
-          </button>
-        </div>
-      `;
-    }
-
-    function render() {
-      document.getElementById("app").innerHTML = `
-        ${renderHeader()}
-        ${state.view === "dashboard" ? renderWelcomeDashboard() : `${renderCategories()}${renderHomeFeed()}`}
-        ${renderDrawer()}
-        ${renderLocationModal()}
-        ${renderLanguageModal()}
-        ${renderFilterModal()}
-        ${renderAuthModal()}
-        ${renderProfileModal()}
-        ${renderPostAdModal()}
-        ${renderAdDetailModal()}
-        ${renderInfoModal()}
-        ${renderSupportWidget()}
-        ${
-          state.toast
-            ? `<div class="fixed bottom-4 left-4 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg">${state.toast}</div>`
-            : ""
-        }
-      `;
-    }
-
-    render();
-  </script>
 </body>
-</html>
+  </html>
