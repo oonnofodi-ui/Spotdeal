@@ -3,929 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpotDeal | Ultra Global Verified Marketplace</title>
+    <title>SpotDeal | Global Meetup Marketplace</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #0F172A;
-            --secondary: #FF5722;
-            --accent: #FF9800;
-            --bg: #F8FAFC;
-            --surface: #FFFFFF;
-            --text-main: #0F172A;
-            --text-muted: #64748B;
-            --border: #E2E8F0;
-            --success: #10B981;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            letter-spacing: -0.02em;
-        }
-
-        .ambient-glow {
-            background: linear-gradient(135deg, rgba(255, 87, 34, 0.15) 0%, rgba(15, 23, 42, 0.05) 100%);
-        }
-
-        .avatar-preview {
-            background-image: radial-gradient(circle at 10% 20%, rgb(255, 178, 2) 0%, rgb(255, 87, 34) 90%);
-        }
-
-        .card-shadow {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .card-shadow:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        }
-
-        .scroll-smooth {
-            scroll-behavior: smooth;
-        }
-
-        @keyframes pulse-subtle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        .animate-pulse-subtle {
-            animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .ambient-header { background: linear-gradient(135deg, #002f34 0%, #00a49f 100%); }
+        .drawer { transition: transform 0.3s ease-in-out; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+<body class="bg-gray-50 text-gray-800">
 
-    <!-- Admin Panel Notification Bar -->
-    <div class="bg-slate-900 text-white py-2 px-4 text-xs font-semibold tracking-wider uppercase border-b border-slate-800 hidden lg:flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500 text-white">ADMIN PANEL</span>
-            <span>Welcome to SpotDeal - Ultra Global Face-to-Face Meetup & Classifieds Engine</span>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleDrawer(true)" class="p-2 -ml-2 text-gray-600 hover:text-gray-900">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div class="flex items-center gap-1.5">
+                    <span class="bg-[#002f34] text-white font-black text-xl px-2 py-0.5 rounded">S</span>
+                    <span class="text-xl font-extrabold tracking-tight text-[#002f34]">Spot<span class="text-[#ff8e00]">Deal</span></span>
+                    <span class="text-[10px] font-bold bg-[#ff8e00]/10 text-[#ff8e00] px-1.5 py-0.5 rounded">ULTRA v3.0</span>
+                </div>
+            </div>
+
+            <!-- Location & Search Bar -->
+            <div class="hidden md:flex items-center gap-2 flex-1 max-w-2xl bg-gray-100 px-3 py-1.5 rounded-lg border border-transparent focus-within:border-[#002f34] focus-within:bg-white transition-all">
+                <i class="fa-solid fa-location-dot text-gray-400"></i>
+                <input type="text" placeholder="Global Location..." class="bg-transparent text-sm w-32 focus:outline-none font-medium">
+                <span class="text-gray-300">|</span>
+                <input type="text" id="searchInput" placeholder="Search Cars, Mobile Phones, Properties..." class="bg-transparent text-sm flex-1 focus:outline-none">
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Language Selector -->
+                <button onclick="openModal(langContent)" class="flex items-center gap-1 text-xs font-semibold px-2 py-1 border border-gray-300 rounded hover:border-[#002f34]">
+                    <i class="fa-solid fa-globe text-gray-500"></i>
+                    <span id="langDisplay">EN</span>
+                </button>
+
+                <!-- Profile trigger -->
+                <button onclick="openModal(authContent)" class="p-2 text-gray-600 hover:text-[#002f34]">
+                    <i class="fa-regular fa-user text-xl"></i>
+                </button>
+
+                <!-- Post Ad Button -->
+                <button onclick="openModal(postAdContent)" class="bg-[#ff8e00] hover:bg-[#e07d00] text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Post Ad</span>
+                </button>
+            </div>
         </div>
-        <div class="flex items-center space-x-4 text-slate-400">
-            <span>Security: <strong class="text-emerald-400 font-mono">2-Step OAUTH + AI Verification</strong></span>
-            <span>Live Nodes: <strong class="text-white">194 Countries</strong></span>
-            <span>Languages: <strong class="text-white">7,106 Active</strong></span>
-        </div>
-    </div>
 
-    <!-- Sticky Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-4">
-                
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center space-x-3 group shrink-0">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform duration-200 border border-slate-700">
-                        S
-                    </div>
-                    <div>
-                        <div class="flex items-center space-x-1.5">
-                            <span class="text-2xl font-extrabold text-slate-900 tracking-tight">Spot<span class="text-orange-500">Deal</span></span>
-                            <span class="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-200">ULTRA v3.0</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Verified Face-to-Face Marketplace</p>
-                    </div>
-                </a>
-
-                <!-- Global Location Selector -->
-                <div class="hidden md:flex items-center space-x-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer hover:border-slate-300 transition-colors shrink-0" onclick="switchLocation()">
-                    <i class="fa-solid fa-location-dot text-orange-500 text-sm"></i>
-                    <span id="active-location" class="text-xs font-bold text-slate-900">New Delhi, India</span>
-                    <span id="active-currency" class="text-xs font-semibold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">INR (₹)</span>
-                </div>
-
-                <!-- Central Search Bar -->
-                <div class="flex-1 max-w-xl">
-                    <div class="relative">
-                        <input type="text" id="search-input" placeholder="Search devices, vehicles, gear in your city..." 
-                               class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:bg-white transition-all shadow-sm">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <button onclick="clearSearch()" id="clear-search" class="hidden absolute right-3 top-3.5 text-slate-400 hover:text-slate-600 text-xs">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Header Actions -->
-                <div class="flex items-center gap-2 lg:gap-3 shrink-0">
-                    
-                    <!-- Language Selector Trigger -->
-                    <button id="lang-btn" onclick="openLanguageModal()" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-xs font-semibold text-slate-700">
-                        <span class="text-base">🇮🇳</span>
-                        <span class="hidden sm:inline">Hindi</span>
-                    </button>
-
-                    <!-- Auth Button / Profile -->
-                    <button id="auth-btn" onclick="openAuthModal()" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-orange-500/20 text-orange-600 font-bold text-xs hover:bg-orange-50 transition-all">
-                        <i class="fa-solid fa-user-shield text-sm"></i>
-                        <span>Login</span>
-                    </button>
-
-                    <!-- + Post Ad Button -->
-                    <button onclick="openPostAdModal()" class="flex items-center space-x-1.5 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 active:scale-95 transition-all">
-                        <i class="fa-solid fa-plus text-xs"></i>
-                        <span>Post Ad</span>
-                    </button>
-                </div>
-
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="flex items-center gap-2 bg-gray-100 px-3 py-2 rounded-lg">
+                <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                <input type="text" id="mobileSearchInput" placeholder="Search Cars, Mobile Phones..." class="bg-transparent text-sm w-full focus:outline-none">
             </div>
         </div>
     </header>
 
-    <!-- Main Content Space -->
-    <main class="flex-1">
+    <!-- Slide-out Drawer Menu -->
+    <div id="backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+    <aside id="drawer" class="fixed top-0 left-0 bottom-0 w-80 bg-white z-50 drawer -translate-x-full shadow-2xl flex flex-col">
+        <div class="p-6 border-b flex items-center justify-between ambient-header text-white">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center font-bold text-lg">U</div>
+                <div>
+                    <h3 class="font-bold">Guest User</h3>
+                    <p class="text-xs text-white/80">Click to verify account</p>
+                </div>
+            </div>
+            <button onclick="toggleDrawer(false)" class="text-white/80 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+            <button onclick="openModal(authContent); toggleDrawer(false);" class="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3 text-sm font-medium">
+                <i class="fa-solid fa-user-check text-[#002f34]"></i> Login / Register
+            </button>
+            <button onclick="openModal(postAdContent); toggleDrawer(false);" class="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3 text-sm font-medium">
+                <i class="fa-solid fa-plus text-[#ff8e00]"></i> Post New Ad
+            </button>
+            <div class="border-t my-2 pt-2">
+                <button onclick="openModal(langContent); toggleDrawer(false);" class="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3 text-sm font-medium">
+                    <i class="fa-solid fa-globe text-gray-600"></i> Change Language
+                </button>
+                <button onclick="openModal(safetyContent); toggleDrawer(false);" class="w-full text-left p-3 hover:bg-gray-50 rounded-lg flex items-center gap-3 text-sm font-medium">
+                    <i class="fa-solid fa-shield-halved text-green-600"></i> Safety Guidelines
+                </button>
+            </div>
+        </nav>
+        <div class="p-4 border-t text-[11px] text-gray-400 text-center">
+            SpotDeal ULTRA v3.0 | Face-to-Face Marketplace
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
         
+        <!-- Trust Banner -->
+        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-semibold text-gray-700">Verified Face-to-Face Marketplace</span>
+            </div>
+            <div class="flex items-center gap-6 text-xs text-gray-500">
+                <span><strong class="text-gray-800">100% ID & Phone</strong> Auth</span>
+                <span><strong class="text-gray-800">Zero</strong> Shipping Fraud</span>
+                <span><strong class="text-green-600">99.9%</strong> Safe Spots</span>
+            </div>
+        </div>
+
         <!-- Hero Section -->
-        <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 ambient-glow border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                
-                <!-- Trust Badge -->
-                <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm border border-slate-200/80 px-4 py-1.5 rounded-full shadow-sm mb-6">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                    </span>
-                    <span class="text-xs font-bold text-slate-800">Verified Face-to-Face Marketplace</span>
-                </div>
-
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none max-w-4xl mx-auto">
-                    Meet up. Inspect live. <br class="hidden sm:inline">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600">Pay safely.</span>
+        <section class="rounded-2xl ambient-header text-white p-6 md:p-12 relative overflow-hidden">
+            <div class="relative z-10 max-w-xl space-y-4">
+                <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                    Meet up. Inspect live. <span class="text-[#ff8e00]">Pay safely.</span>
                 </h1>
-
-                <p class="mt-6 text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
-                    Connect with verified neighbors. Browse hand-inspected local listings with zero shipping hassle. Every transaction is backed by real-world safety parameters.
+                <p class="text-white/80 text-sm md:text-base">
+                    Connect with verified neighbors. Browse hand-inspected local listings with zero shipping hassle.
                 </p>
-
-                <!-- Key Metrics -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-12 text-left">
-                    <div class="bg-white/60 backdrop-blur-sm border border-slate-200/60 p-4 rounded-xl">
-                        <p class="text-xs font-semibold text-slate-500">Verification Engine</p>
-                        <p class="text-lg font-black text-slate-900 mt-1">100% ID & Phone</p>
-                    </div>
-                    <div class="bg-white/60 backdrop-blur-sm border border-slate-200/60 p-4 rounded-xl">
-                        <p class="text-xs font-semibold text-slate-500">Meetup Philosophy</p>
-                        <p class="text-lg font-black text-slate-900 mt-1">Zero Delivery Fraud</p>
-                    </div>
-                    <div class="bg-white/60 backdrop-blur-sm border border-slate-200/60 p-4 rounded-xl">
-                        <p class="text-xs font-semibold text-slate-500">Safety Index</p>
-                        <p class="text-lg font-black text-emerald-600 mt-1">99.9% Safe Spots</p>
-                    </div>
-                    <div class="bg-white/60 backdrop-blur-sm border border-slate-200/60 p-4 rounded-xl">
-                        <p class="text-xs font-semibold text-slate-500">Global Reach</p>
-                        <p class="text-lg font-black text-slate-900 mt-1">7,100+ Languages</p>
-                    </div>
-                </div>
-
             </div>
         </section>
 
-        <!-- Category Grid Section -->
-        <section class="py-12 bg-white border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between mb-8">
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-900">Explore Categories</h2>
-                        <p class="text-sm text-slate-500">Browse verified local meetups by interest</p>
-                    </div>
-                    <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1 rounded-full">All Categories</span>
+        <!-- Categories Grid -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-gray-800">Explore Categories</h2>
+                <span class="text-xs font-bold text-[#002f34] cursor-pointer hover:underline">All Categories</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Smartphones</p>
                 </div>
-
-                <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                    <!-- Categories injected dynamically for responsiveness -->
-                    <div onclick="filterByCategory('Smartphones')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-mobile-screen-button text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Smartphones</h3>
-                    </div>
-
-                    <div onclick="filterByCategory('Laptops')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-laptop text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Laptops</h3>
-                    </div>
-
-                    <div onclick="filterByCategory('Cameras')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-camera text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Cameras</h3>
-                    </div>
-
-                    <div onclick="filterByCategory('Bikes')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-motorcycle text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Bikes</h3>
-                    </div>
-
-                    <div onclick="filterByCategory('Cars')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-car text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Cars</h3>
-                    </div>
-
-                    <div onclick="filterByCategory('Music Gear')" class="group p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-orange-500/30 hover:shadow-lg transition-all cursor-pointer text-center">
-                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-guitar text-xl"></i>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900">Music Gear</h3>
-                    </div>
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-laptop text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Laptops</p>
                 </div>
-
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-camera text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Cameras</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-bicycle text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Bikes</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-car text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Cars</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border text-center space-y-2 hover:shadow-md transition-shadow cursor-pointer">
+                    <i class="fa-solid fa-guitar text-2xl text-[#002f34]"></i>
+                    <p class="text-xs font-semibold">Music Gear</p>
+                </div>
             </div>
         </section>
 
         <!-- Listings Section -->
-        <section class="py-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-900">Nearby Verified Deals</h2>
-                        <p class="text-sm text-slate-500">Directly verified sellers with meetup-ready inventory</p>
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-gray-800">Nearby Verified Deals</h2>
+            </div>
+            <!-- Product Card Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Sample Product Card 1 -->
+                <div class="bg-white rounded-xl border overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <i class="fa-solid fa-mobile-screen text-4xl text-gray-400"></i>
+                        <span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">VERIFIED</span>
                     </div>
-
-                    <!-- Filter pills -->
-                    <div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0">
-                        <button onclick="filterBySection('all')" id="filter-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shrink-0">All Deals</button>
-                        <button onclick="filterBySection('verified')" id="filter-verified" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0">Verified Only</button>
-                        <button onclick="filterBySection('meetup')" id="filter-meetup" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0">Public Meetup Spots</button>
+                    <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-gray-400">Smartphones</span>
+                            <h3 class="font-bold text-gray-800 text-sm">Apple iPhone 15 Pro</h3>
+                            <p class="font-extrabold text-[#002f34] text-base mt-1">$999</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-location-dot"></i> Connaught Place</span>
+                            <span>2h ago</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Listings Grid -->
-                <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- JS Injected Cards -->
+                <!-- Sample Product Card 2 -->
+                <div class="bg-white rounded-xl border overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <i class="fa-solid fa-laptop text-4xl text-gray-400"></i>
+                        <span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">VERIFIED</span>
+                    </div>
+                    <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-gray-400">Laptops</span>
+                            <h3 class="font-bold text-gray-800 text-sm">MacBook Air M3</h3>
+                            <p class="font-extrabold text-[#002f34] text-base mt-1">$1099</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-location-dot"></i> Downtown Dubai</span>
+                            <span>5h ago</span>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Sample Product Card 3 -->
+                <div class="bg-white rounded-xl border overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <i class="fa-solid fa-camera text-4xl text-gray-400"></i>
+                        <span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">VERIFIED</span>
+                    </div>
+                    <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-gray-400">Cameras</span>
+                            <h3 class="font-bold text-gray-800 text-sm">Sony A7 IV Body</h3>
+                            <p class="font-extrabold text-[#002f34] text-base mt-1">$1800</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-location-dot"></i> Koramangala</span>
+                            <span>1d ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Product Card 4 -->
+                <div class="bg-white rounded-xl border overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <i class="fa-solid fa-bicycle text-4xl text-gray-400"></i>
+                        <span class="absolute top-2 left-2 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">VERIFIED</span>
+                    </div>
+                    <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-gray-400">Bikes</span>
+                            <h3 class="font-bold text-gray-800 text-sm">Trek Mountain Bike</h3>
+                            <p class="font-extrabold text-[#002f34] text-base mt-1">$450</p>
+                        </div>
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fa-solid fa-location-dot"></i> Marina Bay</span>
+                            <span>2d ago</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
-
-        <!-- Trust & Safety Banner -->
-        <section class="py-12 bg-gradient-to-r from-slate-900 to-slate-800 text-white border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-500 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-white">Safe Public Meetups</h3>
-                            <p class="text-slate-400 text-sm mt-1">We enforce well-lit, public coffee shops and transit hubs for every hand-off. No dark alleyways.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-solid fa-user-check"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-white">Verified Identities</h3>
-                            <p class="text-slate-400 text-sm mt-1">Every seller undergoes 2-step Gmail OAuth and phone localization mapping before publishing.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start space-x-4">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-500 flex items-center justify-center shrink-0 text-xl">
-                            <i class="fa-solid fa-handshake"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-white">Inspect Before Pay</h3>
-                            <p class="text-slate-400 text-sm mt-1">Zero upfront digital deposits required. Verify the physical item in person, then complete the transfer.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-12 text-sm text-slate-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center space-x-2">
-                    <span class="font-extrabold text-slate-900">SpotDeal</span>
-                    <span>&bull;</span>
-                    <span>Worldwide Face-to-Face Meetup Marketplace</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-6">
-                    <a href="#" onclick="openLegalModal('toc')" class="hover:text-slate-900 transition-colors font-medium">Terms & Conditions</a>
-                    <a href="#" onclick="openLegalModal('privacy')" class="hover:text-slate-900 transition-colors font-medium">Privacy Policy</a>
-                    <a href="#" onclick="openLegalModal('disclaimer')" class="hover:text-slate-900 transition-colors font-medium">Safety Disclaimer</a>
-                    <a href="#" onclick="openLegalModal('about')" class="hover:text-slate-900 transition-colors font-medium">About SpotDeal</a>
-                </div>
-            </div>
-            <div class="mt-8 text-center text-xs text-slate-400">
-                &copy; <span id="current-year">2026</span> SpotDeal Global Inc. All rights reserved. Designed for safe local trading.
-            </div>
-        </div>
-    </footer>
-
-    <!-- Modals (Admin Panel, Auth, Legal, Post Ad) -->
-    
-    <!-- Auth Modal -->
-    <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
-            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- Global Modal Container -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black">
+                <i class="fa-solid fa-xmark text-xl"></i>
             </button>
-
-            <div class="text-center mb-8">
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto mb-4 text-xl">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="text-2xl font-extrabold text-slate-900">Login to SpotDeal</h3>
-                <p class="text-sm text-slate-500 mt-1">Choose your preferred verification method</p>
-            </div>
-
-            <div class="space-y-3">
-                <button onclick="loginWith('Google')" class="w-full py-3.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-800 flex items-center justify-center space-x-3 transition-colors shadow-sm">
-                    <i class="fa-brands fa-google text-red-500 text-lg"></i>
-                    <span>Connect with Google (2-Step Verification)</span>
-                </button>
-
-                <button onclick="loginWith('Gmail')" class="w-full py-3.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-800 flex items-center justify-center space-x-3 transition-colors shadow-sm">
-                    <i class="fa-solid fa-envelope text-blue-500 text-lg"></i>
-                    <span>Login via Gmail OTP</span>
-                </button>
-
-                <button onclick="loginWith('WhatsApp')" class="w-full py-3.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-800 flex items-center justify-center space-x-3 transition-colors shadow-sm">
-                    <i class="fa-brands fa-whatsapp text-emerald-500 text-lg"></i>
-                    <span>Verify with WhatsApp Instant</span>
-                </button>
-
-                <button onclick="loginWith('Instagram')" class="w-full py-3.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-800 flex items-center justify-center space-x-3 transition-colors shadow-sm">
-                    <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
-                    <span>Continue with Instagram</span>
-                </button>
-            </div>
-
-            <p class="text-[11px] text-slate-400 text-center mt-6">
-                By logging in, you agree to our <a href="#" onclick="closeAuthModal(); openLegalModal('toc');" class="text-orange-500 font-semibold underline">Terms of Service</a> & <a href="#" onclick="closeAuthModal(); openLegalModal('privacy');" class="text-orange-500 font-semibold underline">Privacy Policy</a>.
-            </p>
-        </div>
-    </div>
-
-    <!-- Legal / Info Modal -->
-    <div id="legal-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 shadow-2xl relative border border-slate-100 max-h-[85vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
-            <button onclick="closeLegalModal()" class="sticky top-0 float-right w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors z-10">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div id="legal-content" class="text-slate-700 space-y-4">
-                <!-- Injected via JS -->
+            <div id="modalContent" class="p-6">
+                <!-- Dynamic Content Injected Here -->
             </div>
         </div>
     </div>
 
-    <!-- Post Ad Modal -->
-    <div id="post-ad-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl relative border border-slate-100 max-h-[85vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
-            <button onclick="closePostAdModal()" class="sticky top-0 float-right w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors z-10">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- Modal Content Templates -->
+    <div id="authContent" class="hidden space-y-4">
+        <div class="text-center space-y-1">
+            <h3 class="text-lg font-bold">Welcome to SpotDeal</h3>
+            <p class="text-xs text-gray-500">Login to verify your profile and meet neighbors safely.</p>
+        </div>
+        <div class="space-y-2">
+            <button class="w-full flex items-center justify-center gap-2 border p-3 rounded-lg font-medium text-sm hover:bg-gray-50">
+                <i class="fa-brands fa-google text-red-500"></i> Continue with Google
             </button>
-
-            <div class="mb-6">
-                <h3 class="text-2xl font-extrabold text-slate-900">Post a Verified Deal</h3>
-                <p class="text-sm text-slate-500">Fill in details to list your device for public meetup</p>
-            </div>
-
-            <form onsubmit="handlePostAd(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Item Title</label>
-                    <input type="text" required placeholder="e.g. Apple iPhone 15 Pro Max 256GB" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Price</label>
-                        <input type="number" required placeholder="Amount" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
-                        <select class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-                            <option>Smartphones</option>
-                            <option>Laptops</option>
-                            <option>Cameras</option>
-                            <option>Bikes</option>
-                            <option>Cars</option>
-                            <option>Music Gear</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Meetup City / Zone</label>
-                    <input type="text" id="post-ad-location" required placeholder="e.g. Connaught Place, New Delhi" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Image URL (Unsplash or direct)</label>
-                    <input type="url" placeholder="https://images.unsplash.com/..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Condition & Meetup Safety Note</label>
-                    <textarea rows="3" required placeholder="Detail the device condition... mention safe public meetup spot preferred (e.g. Starbucks, Metro Station)" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"></textarea>
-                </div>
-
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-500/20 hover:from-orange-600 hover:to-orange-700 transition-all">
-                        Publish Verified Ad
-                    </button>
-                </div>
-            </form>
+            <button class="w-full flex items-center justify-center gap-2 border p-3 rounded-lg font-medium text-sm hover:bg-gray-50">
+                <i class="fa-brands fa-whatsapp text-green-500"></i> Continue with WhatsApp
+            </button>
+            <button class="w-full flex items-center justify-center gap-2 border p-3 rounded-lg font-medium text-sm hover:bg-gray-50">
+                <i class="fa-regular fa-envelope text-gray-700"></i> Continue with Gmail OTP
+            </button>
         </div>
     </div>
 
-    <!-- Language Selection Modal -->
-    <div id="language-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
-            <button onclick="closeLanguageModal()" class="sticky top-0 float-right w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors z-10">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="mb-6">
-                <h3 class="text-2xl font-extrabold text-slate-900">Select Interface Language</h3>
-                <p class="text-sm text-slate-500">Supports over 7,000 global languages and scripts</p>
-            </div>
-
-            <div class="mb-4 relative">
-                <input type="text" id="lang-search" oninput="searchLanguages(this.value)" placeholder="Search language (e.g. Hindi, Spanish, Arabic)..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500">
-            </div>
-
-            <div id="language-list" class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
-                <!-- Populated by JS -->
-            </div>
+    <div id="langContent" class="hidden space-y-4">
+        <h3 class="text-lg font-bold">Select Language</h3>
+        <div class="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
+            <button onclick="changeLang('HI', 'हिन्दी')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34]">हिन्दी</button>
+            <button onclick="changeLang('EN', 'English')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34] bg-gray-50">English (US)</button>
+            <button onclick="changeLang('ES', 'Español')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34]">Español</button>
+            <button onclick="changeLang('FR', 'Français')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34]">Français</button>
+            <button onclick="changeLang('ZH', '中文')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34]">中文</button>
+            <button onclick="changeLang('RU', 'Русский')" class="p-2 border rounded text-xs font-semibold hover:border-[#002f34]">Русский</button>
         </div>
     </div>
 
-    <!-- Global App Script -->
+    <div id="postAdContent" class="hidden space-y-4">
+        <h3 class="text-lg font-bold">Post New Listing</h3>
+        <div class="space-y-3">
+            <input type="text" placeholder="Ad Title (e.g., iPhone 15 Pro)" class="w-full border p-2.5 rounded-lg text-sm">
+            <textarea placeholder="Description, condition, meetup preference..." class="w-full border p-2.5 rounded-lg text-sm h-24"></textarea>
+            <input type="number" placeholder="Price (USD)" class="w-full border p-2.5 rounded-lg text-sm">
+            <button class="w-full bg-[#ff8e00] text-white font-bold py-3 rounded-lg text-sm">Publish Listing</button>
+        </div>
+    </div>
+
+    <div id="safetyContent" class="hidden space-y-4">
+        <h3 class="text-lg font-bold text-green-600 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved"></i> Safe Meetup Guidelines
+        </h3>
+        <ul class="text-xs text-gray-600 space-y-2 list-disc pl-4">
+            <li>Always meet in crowded, well-lit public places.</li>
+            <li>Inspect the item thoroughly before handing over cash.</li>
+            <li>Verify the buyer/seller profile and ID badge.</li>
+            <li>Avoid isolated locations or sending advance payments.</li>
+        </ul >
+    </div>
+
     <script>
-        // Core state management
-        const state = {
-            activeLocation: 'New Delhi, India',
-            activeCurrency: 'INR (₹)',
-            activeLanguage: 'Hindi',
-            listingsFilter: 'all',
-            categoryFilter: null,
-            searchQuery: '',
-            user: {
-                isAuthenticated: false,
-                name: null,
-                avatar: null,
-                verificationLevel: 'Unverified',
-                completion: 0
-            }
-        };
-
-        // Static Master Database
-        const LOCATIONS = [
-            { city: 'New Delhi', country: 'India', currency: 'INR', symbol: '₹' },
-            { city: 'New York', country: 'USA', currency: 'USD', symbol: '$' },
-            { city: 'Moscow', country: 'Russia', currency: 'RUB', symbol: '₽' },
-            { city: 'Shanghai', country: 'China', currency: 'CNY', symbol: '¥' },
-            { city: 'London', country: 'UK', currency: 'GBP', symbol: '£' },
-            { city: 'Singapore', country: 'Singapore', currency: 'SGD', symbol: 'S$' },
-            { city: 'Kathmandu', country: 'Nepal', currency: 'NPR', symbol: 'Rs' },
-            { city: 'Thimphu', country: 'Bhutan', currency: 'BTN', symbol: 'Nu' },
-            { city: 'Abu Dhabi', country: 'UAE', currency: 'AED', symbol: 'AED' },
-            { city: 'Dubai Marina', country: 'UAE', currency: 'AED', symbol: 'AED' },
-            { city: 'Toronto', country: 'Canada', currency: 'CAD', symbol: 'C$' }
-        ];
-
-        const LANGUAGES = [
-            { name: 'Hindi', native: 'हिन्दी', flag: '🇮🇳' },
-            { name: 'US English', flag: '🇺🇸' },
-            { name: 'UK English', flag: '🇬🇧' },
-            { name: 'Spanish', native: 'Español', flag: '🇪🇸' },
-            { name: 'French', native: 'Français', flag: '🇫🇷' },
-            { name: 'German', native: 'Deutsch', flag: '🇩🇪' },
-            { name: 'Russian', native: 'Русский', flag: '🇷🇺' },
-            { name: 'Mandarin', native: '中文', flag: '🇨🇳' },
-            { name: 'Arabic', native: 'العربية', flag: '🇦🇪' },
-            { name: 'Bengali', native: 'বাংলা', flag: '🇧🇩' },
-            { name: 'Punjabi', native: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
-            { name: 'Marathi', native: 'मराठी', flag: '🇮🇳' },
-            { name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳' },
-            { name: 'Telugy', native: 'తెలుగు', flag: '🇮🇳' },
-            { name: 'Urdu', native: 'اردو', flag: '🇵🇰' },
-            { name: 'Japanese', native: '日本語', flag: '🇯🇵' },
-            { name: 'Korean', native: '한국어', flag: '🇰🇷' },
-            { name: 'Portuguese', native: 'Português', flag: '🇧🇷' }
-        ];
-
-        let listings = [
-            {
-                id: 1,
-                title: 'Apple iPhone 15 Pro 128GB Natural Titanium',
-                price: 62500,
-                currencySymbol: '₹',
-                category: 'Smartphones',
-                location: 'Connaught Place, Delhi',
-                image: 'https://images.unsplash.com/photo-1590739784674-8b1ea9baec89?auto=format&fit=crop&w=800&q=80',
-                sellerName: 'Aarav Sharma',
-                sellerRole: 'Verified Seller',
-                isVerified: true,
-                meetupSpot: 'Starbucks, Outer Circle, Connaught Place',
-                timeAgo: '2h ago'
-            },
-            {
-                id: 2,
-                title: 'MacBook Air 15" M3 16GB/512GB Midnight',
-                price: 3400,
-                currencySymbol: 'AED',
-                category: 'Laptops',
-                location: 'Dubai Marina, UAE',
-                image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
-                sellerName: 'Tariq Al Mansoori',
-                sellerRole: 'Verified Seller',
-                isVerified: true,
-                meetupSpot: 'Marina Mall Cafe, Ground Floor',
-                timeAgo: '5h ago'
-            },
-            {
-                id: 3,
-                title: 'Royal Enfield Continental GT 650 Twin',
-                price: 175000,
-                currencySymbol: '₹',
-                category: 'Bikes',
-                location: 'Indiranagar, Bengaluru',
-                image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
-                sellerName: 'Vikash Thapa',
-                sellerRole: 'Verified Seller',
-                isVerified: true,
-                meetupSpot: 'Metro Station Parking, 100 Feet Road',
-                timeAgo: '1d ago'
-            },
-            {
-                id: 4,
-                title: 'Sony Alpha A7 IV Body + 28-70mm Lens',
-                price: 85000,
-                currencySymbol: '₹',
-                category: 'Cameras',
-                location: 'Bandra West, Mumbai',
-                image: 'https://images.unsplash.com/photo-1516035069371-29a1b244c327?auto=format&fit=crop&w=800&q=80',
-                sellerName: 'Mei Wing Tan',
-                sellerRole: 'Verified Seller',
-                isVerified: true,
-                meetupSpot: 'Linking Road Cafe Coffee Day',
-                timeAgo: '1d ago'
-            }
-        ];
-
-        // Initialization
-        window.addEventListener('DOMContentLoaded', () => {
-            renderListings();
-            populateLanguages();
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-        });
-
-        // UI Rendering Engine
-        function renderListings() {
-            const grid = document.getElementById('listings-grid');
-            grid.innerHTML = '';
-
-            let filtered = listings.filter(item => {
-                const matchesSearch = item.title.toLowerCase().includes(state.searchQuery.toLowerCase()) || 
-                                      item.location.toLowerCase().includes(state.searchQuery.toLowerCase());
-                const matchesCategory = !state.categoryFilter || item.category === state.categoryFilter;
-                const matchesFilter = state.listingsFilter === 'all' || 
-                                      (state.listingsFilter === 'verified' && item.isVerified) ||
-                                      (state.listingsFilter === 'meetup' && item.meetupSpot);
-                return matchesSearch && matchesCategory && matchesFilter;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-16 text-center">
-                        <div class="text-4xl mb-3">🔍</div>
-                        <h3 class="text-xl font-bold text-slate-800">No listings found</h3>
-                        <p class="text-slate-500 text-sm mt-1">Try clearing your filters or search query.</p>
-                        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-orange-500 text-white font-bold text-xs">Reset All</button>
-                    </div>
-                `;
-                return;
-            }
-
-            filtered.forEach(item => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow flex flex-col";
-                card.innerHTML = `
-                    <div class="relative aspect-video bg-slate-100 overflow-hidden">
-                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        ${item.isVerified ? `
-                            <span class="absolute top-3 left-3 bg-emerald-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow flex items-center space-x-1">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span>VERIFIED</span>
-                            </span>
-                        ` : ''}
-                    </div>
-
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded">${item.category}</span>
-                                <span class="text-xs text-slate-400">${item.timeAgo}</span>
-                            </div>
-                            <h3 class="font-bold text-slate-900 text-base mt-2 line-clamp-2 leading-snug">${item.title}</h3>
-                            <p class="text-xl font-extrabold text-slate-900 mt-3">${item.currencySymbol}${item.price.toLocaleString()}</p>
-                        </div>
-
-                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                            <div class="truncate pr-2">
-                                <i class="fa-solid fa-location-dot text-orange-500 mr-1"></i>
-                                <span class="font-medium text-slate-700">${item.location}</span>
-                            </div>
-                            <button onclick="viewSpotDetails('${item.meetupSpot}')" class="shrink-0 text-orange-600 font-bold hover:underline">Meetup Spot</button>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // Global State Modifiers
-        function switchLocation() {
-            const modal = document.createElement('div');
-            modal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4";
-            
-            let optionsHtml = LOCATIONS.map(loc => `
-                <button onclick="applyLocation('${loc.city}, ${loc.country}', '${loc.currency} (${loc.symbol})')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-orange-500 hover:bg-slate-50 flex items-center justify-between transition-colors">
-                    <span class="text-xs font-bold text-slate-800">${loc.city}, ${loc.country}</span>
-                    <span class="text-xs font-semibold text-slate-500">${loc.currency} (${loc.symbol})</span>
-                </button>
-            `).join('');
-
-            modal.innerHTML = `
-                <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
-                    <button onclick="this.parentElement.parentElement.remove()" class="float-right text-slate-400 hover:text-slate-600 text-sm"><i class="fa-solid fa-xmark"></i></button>
-                    <h3 class="text-lg font-bold text-slate-900 mb-4">Select Global Zone</h3>
-                    <div class="grid grid-cols-1 gap-2 max-h-80 overflow-y-auto pr-1">
-                        ${optionsHtml}
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-        }
-
-        function applyLocation(cityCountry, currency) {
-            state.activeLocation = cityCountry;
-            state.activeCurrency = currency;
-            document.getElementById('active-location').textContent = cityCountry;
-            document.getElementById('active-currency').textContent = currency;
-            document.getElementById('post-ad-location').value = cityCountry;
-            const modal = document.querySelector('.bg-slate-900\\/60');
-            if (modal) modal.remove();
-        }
-
-        // Search & Filter Engine
-        const searchInput = document.getElementById('search-input');
-        const clearBtn = document.getElementById('clear-search');
-
-        searchInput.addEventListener('input', (e) => {
-            state.searchQuery = e.target.value;
-            if (state.searchQuery.length > 0) {
-                clearBtn.classList.remove('hidden');
+        function toggleDrawer(show) {
+            const drawer = document.getElementById('drawer');
+            const backdrop = document.getElementById('backdrop');
+            if (show) {
+                drawer.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
             } else {
-                clearBtn.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
             }
-            renderListings();
-        });
-
-        function clearSearch() {
-            searchInput.value = '';
-            state.searchQuery = '';
-            clearBtn.classList.add('hidden');
-            renderListings();
         }
 
-        function filterByCategory(category) {
-            if (state.categoryFilter === category) {
-                state.categoryFilter = null;
-            } else {
-                state.categoryFilter = category;
-            }
-            renderListings();
+        function openModal(contentElement) {
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = contentElement.innerHTML;
+            modalOverlay.classList.remove('hidden');
         }
 
-        function filterBySection(filter) {
-            state.listingsFilter = filter;
-            document.querySelectorAll('#filter-all, #filter-verified, #filter-meetup').forEach(btn => {
-                btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shrink-0";
-            });
-            document.getElementById(`filter-${filter}`).className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shrink-0";
-            renderListings();
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
         }
 
-        function resetFilters() {
-            state.categoryFilter = null;
-            state.searchQuery = '';
-            searchInput.value = '';
-            clearBtn.classList.add('hidden');
-            filterBySection('all');
+        function changeLang(code, name) {
+            document.getElementById('langDisplay').innerText = code;
+            closeModal();
         }
 
-        // Authentication & Profile Engine
-        function openAuthModal() {
-            document.getElementById('auth-modal').classList.remove('hidden');
-            document.getElementById('auth-modal').classList.add('flex');
-        }
-
-        function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-            document.getElementById('auth-modal').classList.remove('flex');
-        }
-
-        function loginWith(provider) {
-            alert(`Initiating 2-Step ${provider} OAuth verification for SpotDeal Safe-Trading.`);
-            // Simulate Authentication
-            state.user.isAuthenticated = true;
-            state.user.name = "Aarav S.";
-            state.user.verificationLevel = "Verified Pro";
-            state.user.completion = 100;
-
-            const authBtn = document.getElementById('auth-btn');
-            authBtn.innerHTML = `
-                <div class="flex items-center space-x-2">
-                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-[10px]">A</span>
-                    <span class="font-bold text-xs hidden sm:inline">Profile</span>
-                    <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                </div>
-            `;
-            authBtn.onclick = openProfileMenu;
-            closeAuthModal();
-        }
-
-        function openProfileMenu() {
-            // Profile & Admin Override Dashboard
-            const menu = document.createElement('div');
-            menu.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4";
-            menu.innerHTML = `
-                <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative border border-slate-100">
-                    <button onclick="this.parentElement.parentElement.remove()" class="float-right text-slate-400 hover:text-slate-600 text-sm"><i class="fa-solid fa-xmark"></i></button>
-                    
-                    <div class="text-center mb-6">
-                        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-3 shadow-lg">
-                            AS
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900">${state.user.name}</h3>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 mt-1 border border-emerald-200">
-                            <i class="fa-solid fa-shield-halved mr-1"></i> ${state.verificationLevel} (${state.user.completion}%)
-                        </span>
-                    </div>
-
-                    <div class="border-t border-slate-100 pt-6 space-y-3">
-                        <button onclick="alert('Avatar Customizer Open');" class="w-full text-left p-3 rounded-xl border border-slate-100 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-between">
-                            <span>Customize Avatar & Profile</span>
-                            <i class="fa-solid fa-user-pen text-slate-400"></i>
-                        </button>
-                        <button onclick="openPostAdModal(); this.parentElement.parentElement.parentElement.remove();" class="w-full text-left p-3 rounded-xl border border-slate-100 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-between">
-                            <span>Manage My Ads</span>
-                            <i class="fa-solid fa-list-check text-slate-400"></i>
-                        </button>
-                        <button onclick="logout()" class="w-full text-left p-3 rounded-xl bg-red-50 text-red-600 text-xs font-bold flex items-center justify-between mt-6">
-                            <span>Logout</span>
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(menu);
-        }
-
-        function logout() {
-            state.user.isAuthenticated = false;
-            state.user.name = null;
-            const authBtn = document.getElementById('auth-btn');
-            authBtn.innerHTML = `
-                <i class="fa-solid fa-user-shield text-sm"></i>
-                <span>Login</span>
-            `;
-            authBtn.onclick = openAuthModal;
-            document.querySelector('.bg-slate-900\\/60').remove();
-        }
-
-        // Post Ad Engine
-        function openPostAdModal() {
-            document.getElementById('post-ad-modal').classList.remove('hidden');
-            document.getElementById('post-ad-modal').classList.add('flex');
-        }
-
-        function closePostAdModal() {
-            document.getElementById('post-ad-modal').classList.add('hidden');
-            document.getElementById('post-ad-modal').classList.remove('flex');
-        }
-
-        function handlePostAd(e) {
-            e.preventDefault();
-            alert("Your ad is being moderated by the AI Identity & Safety Engine before going live.");
-            closePostAdModal();
-        }
-
-        // Language Engine
-        function populateLanguages() {
-            const list = document.getElementById('language-list');
-            list.innerHTML = LANGUAGES.map(lang => `
-                <button onclick="selectLanguage('${lang.name}')" class="p-3 text-left rounded-xl border border-slate-200 hover:border-orange-500 hover:bg-slate-50 flex items-center space-x-2 transition-colors">
-                    <span class="text-lg">${lang.flag}</span>
-                    <div>
-                        <p class="text-xs font-bold text-slate-800">${lang.name}</p>
-                        <p class="text-[10px] text-slate-400">${lang.native || ''}</p>
-                    </div>
-                </button>
-            `).join('');
-        }
-
-        function searchLanguages(query) {
-            const list = document.getElementById('language-list');
-            const filtered = LANGUAGES.filter(l => l.name.toLowerCase().includes(query.toLowerCase()));
-            list.innerHTML = filtered.map(lang => `
-                <button onclick="selectLanguage('${lang.name}')" class="p-3 text-left rounded-xl border border-slate-200 hover:border-orange-500 hover:bg-slate-50 flex items-center space-x-2 transition-colors">
-                    <span class="text-lg">${lang.flag}</span>
-                    <div>
-                        <p class="text-xs font-bold text-slate-800">${lang.name}</p>
-                        <p class="text-[10px] text-slate-400">${lang.native || ''}</p>
-                    </div>
-                </button>
-            `).join('');
-        }
-
-        function selectLanguage(lang) {
-            state.activeLanguage = lang;
-            const langBtn = document.getElementById('lang-btn');
-            const selectedLangObj = LANGUAGES.find(l => l.name === lang);
-            langBtn.innerHTML = `
-                <span class="text-base">${selectedLangObj.flag}</span>
-                <span class="hidden sm:inline">${lang}</span>
-            `;
-            closeLanguageModal();
-        }
-
-        function openLanguageModal() {
-            document.getElementById('language-modal').classList.remove('hidden');
-            document.getElementById('language-modal').classList.add('flex');
-        }
-
-        function closeLanguageModal() {
-            document.getElementById('language-modal').classList.add('hidden');
-            document.getElementById('language-modal').classList.remove('flex');
-        }
-
-        // Legal & Safety Modals
-        function openLegalModal(type) {
-            const content = document.getElementById('legal-content');
-            if (type === 'toc') {
-                content.innerHTML = `
-                    <h3 class="text-2xl font-extrabold text-slate-900">Terms & Conditions</h3>
-                    <p class="text-sm">SpotDeal operates exclusively as a hyper-local face-to-face marketplace engine. Users must register using verifiable credentials. We do not provide delivery services; users must finalize transactions in public locations.</p>
-                `;
-            } else if (type === 'privacy') {
-                content.innerHTML = `
-                    <h3 class="text-2xl font-extrabold text-slate-900">Privacy & Security</h3>
-                    <p class="text-sm">All identity data processes through encrypted OAuth protocols. Location telemetry updates dynamically to match buyers and sellers within immediate geographical radius. We never monetize personal user data.</p>
-                `;
-            } else if (type === 'disclaimer') {
-                content.innerHTML = `
-                    <h3 class="text-2xl font-extrabold text-slate-900">Meetup Safety Disclaimer</h3>
-                    <p class="text-sm font-semibold text-orange-600">Always transact in public.</p>
-                    <p class="text-sm mt-2">SpotDeal mandates safe meetup spots (coffee shops, transit stations). Inspect the item physically before handing over cash or completing digital transfers. SpotDeal is not liable for private settlements concluded outside these parameters.</p>
-                `;
-            } else if (type === 'about') {
-                content.innerHTML = `
-                    <h3 class="text-2xl font-extrabold text-slate-900">About SpotDeal</h3>
-                    <p class="text-sm">Engineered for absolute trust, SpotDeal eliminates shipping scams and remote purchasing risks. By blending auto-tracked geographical boundaries with multi-language accessibility across 7,000+ locales, we empower ultra-local economic velocity.</p>
-                `;
-            }
-            document.getElementById('legal-modal').classList.remove('hidden');
-            document.getElementById('legal-modal').classList.add('flex');
-        }
-
-        function closeLegalModal() {
-            document.getElementById('legal-modal').classList.add('hidden');
-            document.getElementById('legal-modal').classList.remove('flex');
-        }
-
-        function viewSpotDetails(spot) {
-            alert(`Verified Safe Meetup Spot Guideline:\n\nLocation: ${spot}\nCondition: Public, accessible, and high-visibility zone enforced by SpotDeal Safety AI.`);
-        }
+        // Rotating Placeholders
+        const placeholders = [
+            "Search Cars, Mobile Phones, Properties...",
+            "Search for 'iPhone 15 Pro'...",
+            "Search in Connaught Place, New Delhi...",
+            "Search Bikes, Furniture, Cameras..."
+        ];
+        let placeholderIndex = 0;
+        setInterval(() => {
+            const searchInput = document.getElementById('searchInput');
+            const mobileSearchInput = document.getElementById('mobileSearchInput');
+            if(searchInput) searchInput.placeholder = placeholders[placeholderIndex];
+            if(mobileSearchInput) mobileSearchInput.placeholder = placeholders[placeholderIndex];
+            placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+        }, 3000);
     </script>
 </body>
 </html>
